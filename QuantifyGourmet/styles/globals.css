@@ -1,0 +1,533 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   QUANTIFY GOURMET - DESIGN SYSTEM
+   Colores cálidos tipo pollería/restaurante
+   ============================================ */
+
+:root {
+  /* 
+   * BRAND COLORS - Naranja cálido estilo pollería
+   * Estos son los colores que se usan en los mockups
+   */
+  --brand-primary: #FFA142;
+  /* Naranja principal - botones, acentos */
+  --brand-primary-dark: #A65F33;
+  /* Marrón-naranja - texto, headers */
+  --brand-secondary: #FFE0C2;
+  /* Crema/naranja muy claro - bordes, hover */
+  --brand-bg: #FFF5ED;
+  /* Fondo crema - background general */
+
+  /* 
+   * SEMANTIC TOKENS - Mapeo a OKLCH para Tailwind v4
+   * Usamos OKLCH para mejor consistencia de color
+   */
+
+  /* Backgrounds */
+  --background: oklch(0.98 0.01 60);
+  /* Fondo crema muy claro */
+  --foreground: oklch(0.35 0.02 45);
+  /* Texto marrón oscuro */
+
+  /* Cards y superficies */
+  --card: oklch(1 0 0);
+  /* Blanco puro para tarjetas */
+  --card-foreground: oklch(0.35 0.02 45);
+  /* Texto en tarjetas */
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.35 0.02 45);
+
+  /* Primary - Naranja marca */
+  --primary: oklch(0.75 0.18 55);
+  /* Naranja cálido */
+  --primary-foreground: oklch(0.99 0.01 60);
+  /* Texto sobre naranja */
+
+  /* Secondary - Crema/beige */
+  --secondary: oklch(0.95 0.03 60);
+  --secondary-foreground: oklch(0.4 0.1 45);
+
+  /* Estados muted */
+  --muted: oklch(0.94 0.02 60);
+  --muted-foreground: oklch(0.55 0.03 45);
+  /* Texto secundario */
+
+  /* Acentos */
+  --accent: oklch(0.94 0.05 60);
+  --accent-foreground: oklch(0.65 0.2 45);
+
+  /* Estados de éxito/error/advertencia */
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 60);
+  --success: oklch(0.65 0.18 160);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.75 0.15 75);
+  --warning-foreground: oklch(0.2 0 0);
+
+  /* Bordes y inputs */
+  --border: oklch(0.9 0.02 60);
+  --input: oklch(0.9 0.02 60);
+  --ring: oklch(0.75 0.18 55);
+
+  /* Border radius */
+  --radius: 0.75rem;
+
+  /* 
+   * SIDEBAR - Tonos hueso/cálidos
+   */
+  --sidebar: oklch(0.98 0.01 60);
+  --sidebar-foreground: oklch(0.4 0.02 45);
+  --sidebar-primary: oklch(0.75 0.18 55);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.92 0.04 60);
+  --sidebar-accent-foreground: oklch(0.75 0.18 55);
+  --sidebar-border: oklch(0.92 0.02 60);
+  --sidebar-ring: oklch(0.75 0.18 55);
+
+  /* 
+   * CHART COLORS - Para gráficos Recharts
+   */
+  --chart-1: oklch(0.75 0.18 55);
+  /* Naranja principal */
+  --chart-2: oklch(0.55 0.15 45);
+  /* Marrón */
+  --chart-3: oklch(0.85 0.12 65);
+  /* Naranja claro */
+  --chart-4: oklch(0.65 0.1 35);
+  /* Marrón oscuro */
+  --chart-5: oklch(0.95 0.08 75);
+  /* Crema */
+}
+
+/* ============================================
+   DARK MODE - Tonos marrones profundos
+   ============================================ */
+.dark {
+  --background: oklch(0.22 0.03 45);
+  --foreground: oklch(0.95 0.02 60);
+
+  --card: oklch(0.28 0.03 45);
+  --card-foreground: oklch(0.95 0.02 60);
+
+  --popover: oklch(0.28 0.03 45);
+  --popover-foreground: oklch(0.95 0.02 60);
+
+  --primary: oklch(0.75 0.18 55);
+  --primary-foreground: oklch(0.15 0.03 45);
+
+  --secondary: oklch(0.32 0.05 45);
+  --secondary-foreground: oklch(0.95 0.02 60);
+
+  --muted: oklch(0.32 0.04 45);
+  --muted-foreground: oklch(0.75 0.02 60);
+
+  --accent: oklch(0.32 0.05 45);
+  --accent-foreground: oklch(0.95 0.02 60);
+
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 60);
+
+  --border: oklch(0.35 0.03 45);
+  --input: oklch(0.35 0.03 45);
+  --ring: oklch(0.75 0.18 55);
+
+  --sidebar: oklch(0.2 0.03 45);
+  --sidebar-foreground: oklch(0.95 0.02 60);
+  --sidebar-primary: oklch(0.75 0.18 55);
+  --sidebar-primary-foreground: oklch(0.98 0.01 60);
+  --sidebar-accent: oklch(0.3 0.05 45);
+  --sidebar-accent-foreground: oklch(0.95 0.02 60);
+  --sidebar-border: oklch(0.3 0.03 45);
+  --sidebar-ring: oklch(0.75 0.18 55);
+
+  --chart-1: oklch(0.75 0.18 55);
+  --chart-2: oklch(0.65 0.15 45);
+  --chart-3: oklch(0.85 0.12 65);
+  --chart-4: oklch(0.55 0.1 35);
+  --chart-5: oklch(0.7 0.08 75);
+}
+
+/* ============================================
+   THEME CONFIGURATION - Tailwind v4
+   ============================================ */
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Border radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand colors adicionales */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-dark: var(--brand-primary-dark);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-bg: var(--brand-bg);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold tracking-tight;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: var(--brand-secondary);
+    color: var(--brand-primary-dark);
+  }
+
+  /* Global Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground), transparent 70%);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+    width: 10px;
+    /* Ancho visual aumentado con el borde transparente */
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground), transparent 40%);
+    border: 0px solid transparent;
+    /* Al hacer hover quitamos el "padding" */
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground), transparent 70%) transparent;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+@layer utilities {
+
+  /* Shadow suave para tarjetas */
+  .shadow-card {
+    box-shadow: 0 2px 8px -2px rgba(166, 95, 51, 0.08),
+      0 4px 16px -4px rgba(166, 95, 51, 0.04);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 4px 16px -4px rgba(166, 95, 51, 0.12),
+      0 8px 32px -8px rgba(166, 95, 51, 0.08);
+  }
+
+  /* Gradientes marca */
+  .gradient-brand {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(180deg, var(--brand-bg) 0%, var(--background) 100%);
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animaciones */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 6s ease-in-out infinite;
+  }
+
+  .delay-1000 {
+    animation-delay: 1s;
+  }
+
+  /* Scrollbar personalizada */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--brand-secondary) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--brand-secondary);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: var(--brand-primary);
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* ============================================
+   COMPONENT OVERRIDES
+   ============================================ */
+
+/* Charts - Recharts customization */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+.recharts-default-tooltip {
+  background: white !important;
+  border: 1px solid var(--brand-secondary) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(166, 95, 51, 0.15) !important;
+}
+
+/* Focus rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Transiciones suaves */
+button,
+a,
+input,
+select {
+  transition: all 0.2s ease;
+}
+
+/* ============================================
+   PERFORMANCE MODE - Reduce Motion
+   Desactiva animaciones para mejor rendimiento en tablets
+   ============================================ */
+
+/* Clase aplicada al body cuando está activo el modo performance */
+body.reduce-motion,
+body.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Desactivar motion.div de framer-motion */
+body.reduce-motion [data-framer-motion] {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Desactivar efectos de glow/shadow animados */
+body.reduce-motion .glow-effect,
+body.reduce-motion [class*="animate-pulse"],
+body.reduce-motion [class*="animate-ping"] {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* Reducir sombras costosas */
+body.reduce-motion * {
+  box-shadow: none !important;
+}
+
+body.reduce-motion .shadow-card,
+body.reduce-motion .shadow-card-hover,
+body.reduce-motion .shadow-lg,
+body.reduce-motion .shadow-xl {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/*
+ * Evitar override global de transform porque rompe layouts
+ * centrados por translate (ej. DialogContent de Radix).
+ */
+
+/* Desactivar backdrop-filter (costoso en GPU) */
+body.reduce-motion [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Optimizar transiciones de opacidad (las menos costosas) */
+body.reduce-motion .opacity-0,
+body.reduce-motion .opacity-100 {
+  transition: opacity 0.05s linear !important;
+}
+
+/* ============================================
+   TABLET-SPECIFIC OPTIMIZATIONS
+   ============================================ */
+
+/* Optimizaciones para dispositivos táctiles */
+@media (pointer: coarse) {
+
+  /* Aumentar área táctil */
+  button,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Eliminar hover transforms solo en controles interactivos touch.
+     No aplicar sobre wrappers de posicionamiento (Radix/Floating UI)
+     porque usan transform para ubicar dropdowns/popovers. */
+  @media (hover: none) {
+    button:hover,
+    a:hover,
+    [role="button"]:hover,
+    [data-hover-transform-reset="true"]:hover {
+      transform: none !important;
+    }
+  }
+
+  /* Optimizar scrolling */
+  .overflow-y-auto,
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: auto;
+  }
+}
+
+/* Modo performance explícito en tablets */
+@media (min-width: 768px) and (max-width: 1366px) and (pointer: coarse) {
+  :root {
+    --tablet-optimization: active;
+  }
+}
