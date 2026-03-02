@@ -1,0 +1,902 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - PRODUCTOS (PLATOS Y BEBIDAS)
+### 
+### ESTRATEGIA: Crear productos clave individualmente primero para obtener IDs,
+### luego el resto en batch.
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PARTE 1: PRODUCTOS CLAVE DEL RESTAURANTE (Para Plantillas)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Ceviche con Arroz Jardinera (CEA001)
+# @name prodRestCea001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Ceviche con Arroz Jardinera",
+  "descripcion": "Dúo de ceviche con arroz con mariscos",
+  "codigo": "CEA001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 45.00,
+  "imagenUrl": "https://donangelo.pe/wp-content/uploads/2022/12/Duo-ceviche-arroz-con-mariscos-e1691952976831.png"
+}
+
+> {%
+    client.global.set("prod_rest_cea001_id", response.body.id);
+    client.log("✅ CEA001 ID: " + response.body.id);
+%}
+
+### 1.2 Lomo Saltado (LOM001)
+# @name prodRestLom001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Lomo Saltado",
+  "descripcion": "Lomo saltado tradicional peruano",
+  "codigo": "LOM001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 38.00,
+  "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvJCya6Tnt4fxtxiqqANArEz9MEF3SBOkS4w&s"
+}
+
+> {%
+    client.global.set("prod_rest_lom001_id", response.body.id);
+    client.log("✅ LOM001 ID: " + response.body.id);
+%}
+
+### 1.3 Ají de Gallina (AJG001)
+# @name prodRestAjg001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Ají de Gallina",
+  "descripcion": "Ají de gallina tradicional",
+  "codigo": "AJG001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 28.00,
+  "imagenUrl": "https://gourmet.iprospect.cl/wp-content/uploads/2016/09/Aji-gallina.jpg"
+}
+
+> {%
+    client.global.set("prod_rest_ajg001_id", response.body.id);
+    client.log("✅ AJG001 ID: " + response.body.id);
+%}
+
+### 1.4 Seco de Pollo (SEC001)
+# @name prodRestSec001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Seco de Pollo",
+  "descripcion": "Seco de pollo con cilantro",
+  "codigo": "SEC001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 26.00,
+  "imagenUrl": "https://jameaperu.com/assets/images/seco-de-pollo_800x534.webp"
+}
+
+> {%
+    client.global.set("prod_rest_sec001_id", response.body.id);
+    client.log("✅ SEC001 ID: " + response.body.id);
+%}
+
+### 1.5 Tallarín Verde con Chuleta (TVC001)
+# @name prodRestTvc001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Tallarín Verde con Chuleta",
+  "descripcion": "Tallarines verdes con chuleta frita",
+  "codigo": "TVC001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 32.00,
+  "imagenUrl": "https://i.ytimg.com/vi/pXMDTebrBO4/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH-CYAC0AWKAgwIABABGH8gUygkMA8=&rs=AOn4CLDIxqA0_q4itdR0qDCUlHb4oWR0oQ"
+}
+
+> {%
+    client.global.set("prod_rest_tvc001_id", response.body.id);
+    client.log("✅ TVC001 ID: " + response.body.id);
+%}
+
+### 1.6 Tallarín Verde con Pollo (TVP001)
+# @name prodRestTvp001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Tallarín Verde con Pollo",
+  "descripcion": "Tallarines verdes con pollo",
+  "codigo": "TVP001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 28.00,
+  "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCCxLNxLEyHYkW6iDsOeut8ecVtjZ46FpQFg&s"
+}
+
+> {%
+    client.global.set("prod_rest_tvp001_id", response.body.id);
+    client.log("✅ TVP001 ID: " + response.body.id);
+%}
+
+### 1.7 Pollo al Jugo (POL001)
+# @name prodRestPol001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pollo al Jugo",
+  "descripcion": "Pollo al jugo cocinado a la perfección",
+  "codigo": "POL001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 26.00,
+  "imagenUrl": "https://s-api.qcart.app/images/comoquiero-uploads/images/recipes/originals/1038.jpg?s=716x600&fit=cover&ext=webp"
+}
+
+> {%
+    client.global.set("prod_rest_pol001_id", response.body.id);
+    client.log("✅ POL001 ID: " + response.body.id);
+%}
+
+### 1.8 Pollo a la Huancaína (PH001)
+# @name prodRestPh001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pollo a la Huancaína",
+  "descripcion": "Pollo en salsa huancaína",
+  "codigo": "PH001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 28.00,
+  "imagenUrl": "https://img-global.cpcdn.com/steps/8c56a4927e49849d/400x400cq80/photo.jpg"
+}
+
+> {%
+    client.global.set("prod_rest_ph001_id", response.body.id);
+    client.log("✅ PH001 ID: " + response.body.id);
+%}
+
+### 1.9 Pollo Broaster (PB001)
+# @name prodRestPb001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pollo Broaster",
+  "descripcion": "Pollo broaster crocante",
+  "codigo": "PB001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 26.00,
+  "imagenUrl": "https://jameaperu.com/assets/images/pollo-broaster_800x534.webp"
+}
+
+> {%
+    client.global.set("prod_rest_pb001_id", response.body.id);
+    client.log("✅ PB001 ID: " + response.body.id);
+%}
+
+### 1.10 Pachamanca a la Olla (PAC001)
+# @name prodRestPac001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pachamanca a la Olla",
+  "descripcion": "Pachamanca preparada en olla",
+  "codigo": "PAC001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 38.00,
+  "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROqwdXReEe0-dLmwjTRvXg0shdSU35Wu8oqA&s"
+}
+
+> {%
+    client.global.set("prod_rest_pac001_id", response.body.id);
+    client.log("✅ PAC001 ID: " + response.body.id);
+%}
+
+### 1.11 Chicharrón Colorado (CHC001)
+# @name prodRestChc001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Chicharrón Colorado",
+  "descripcion": "Chicharrón colorado crocante",
+  "codigo": "CHC001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 30.00,
+  "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeeQ1UsBeWTbsOeglCobRcrN-AXuEpHxclnQ&s"
+}
+
+> {%
+    client.global.set("prod_rest_chc001_id", response.body.id);
+    client.log("✅ CHC001 ID: " + response.body.id);
+%}
+
+### 1.12 Trucha Frita con Papas (TFP001)
+# @name prodRestTfp001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Trucha Frita con Papas",
+  "descripcion": "Trucha frita acompañada con papas",
+  "codigo": "TFP001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 35.00,
+  "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSq5upfMG-WfUHXhIW4YjQKC4--DB84-4zAg&s"
+}
+
+> {%
+    client.global.set("prod_rest_tfp001_id", response.body.id);
+    client.log("✅ TFP001 ID: " + response.body.id);
+%}
+
+### 1.13 Lentejas con Pescado (LEP001)
+# @name prodRestLep001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Lentejas con Pescado",
+  "descripcion": "Guiso de lentejas con pescado",
+  "codigo": "LEP001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 28.00,
+  "imagenUrl": "https://buenazo.cronosmedia.glr.pe/original/2020/09/25/5f6e543d44fd06587b30ba2a.jpg"
+}
+
+> {%
+    client.global.set("prod_rest_lep001_id", response.body.id);
+    client.log("✅ LEP001 ID: " + response.body.id);
+%}
+
+### 1.14 Pescado Frito con Papas (PFP001)
+# @name prodRestPfp001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pescado Frito con Papas",
+  "descripcion": "Pescado frito acompañado con papas",
+  "codigo": "PFP001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 32.00,
+  "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdi8UXU6nrYEAgcRnhowKCz_198wesire65g&s"
+}
+
+> {%
+    client.global.set("prod_rest_pfp001_id", response.body.id);
+    client.log("✅ PFP001 ID: " + response.body.id);
+%}
+
+### 1.15 Puré con Asado de Res (PAR001)
+# @name prodRestPar001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Puré con Asado de Res",
+  "descripcion": "Puré de papas con asado de res",
+  "codigo": "PAR001",
+  "sedeCocinaId": "{{sede_restaurante_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 32.00,
+  "imagenUrl": "https://comopreparar.pe/app/public_root/imgs/medios/68b5dd2de63f4_689609bb51d7e_plato3.jpg"
+}
+
+> {%
+    client.global.set("prod_rest_par001_id", response.body.id);
+    client.log("✅ PAR001 ID: " + response.body.id);
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PARTE 2: PRODUCTOS CLAVE DE POLLERÍA (Para Plantillas)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 1/8 de Pollo (P8)
+# @name prodPolP8
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "1/8 de Pollo",
+  "descripcion": "1/8 de pollo a la brasa con chaufa",
+  "codigo": "P8",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 8.00,
+  "imagenUrl": "https://elchaparral.com.pe/archivos/producto/21-1-8-de-pollo-con-chaufa.webp"
+}
+
+> {%
+    client.global.set("prod_pol_p8_id", response.body.id);
+    client.log("✅ P8 ID: " + response.body.id);
+%}
+
+### 2.2 1/4 Pollo (P4)
+# @name prodPolP4
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "1/4 Pollo",
+  "descripcion": "1/4 de pollo a la brasa con papas y ensalada",
+  "codigo": "P4",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 12.00,
+  "imagenUrl": "https://emofly.b-cdn.net/hbd_exvhac6ayb3ZKT/width:2048/plain/https://storage.googleapis.com/takeapp/media/cm33o1eta00050cl47l27b49l.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_p4_id", response.body.id);
+    client.log("✅ P4 ID: " + response.body.id);
+%}
+
+### 2.3 1/2 Pollo (P2)
+# @name prodPolP2
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "1/2 Pollo",
+  "descripcion": "1/2 pollo a la brasa con papas y ensalada",
+  "codigo": "P2",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 24.00,
+  "imagenUrl": "https://polleriaslagranja.com/wp-content/uploads/2022/10/La-Granja-Real-Food-Chicken-1.2-Pollo-a-la-Brasa.png"
+}
+
+> {%
+    client.global.set("prod_pol_p2_id", response.body.id);
+    client.log("✅ P2 ID: " + response.body.id);
+%}
+
+### 2.4 Pollo Entero (P1)
+# @name prodPolP1
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pollo Entero",
+  "descripcion": "Pollo entero a la brasa con papas y ensalada",
+  "codigo": "P1",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "POLLOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 52.00,
+  "imagenUrl": "https://polleriaslagranja.com/wp-content/uploads/2022/10/La-Granja-Real-Food-Chicken-1-Pollo-a-la-Brasa.png"
+}
+
+> {%
+    client.global.set("prod_pol_p1_id", response.body.id);
+    client.log("✅ P1 ID: " + response.body.id);
+%}
+
+### 2.5 Mostrito (MOS001)
+# @name prodPolMos001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Mostrito",
+  "descripcion": "Mostrito peruano con arroz y papas",
+  "codigo": "MOS001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "COMBOS",
+  "tipo": "COMBO",
+  "precioVenta": 12.00,
+  "imagenUrl": "https://comedera.com/wp-content/uploads/sites/9/2023/05/mostrito-peruano.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_mos001_id", response.body.id);
+    client.log("✅ MOS001 ID: " + response.body.id);
+%}
+
+### 2.6 Mostraso (MOST001)
+# @name prodPolMost001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Mostraso",
+  "descripcion": "Mostraso grande con arroz y papas",
+  "codigo": "MOST001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "COMBOS",
+  "tipo": "COMBO",
+  "precioVenta": 16.00,
+  "imagenUrl": "https://grupochios.com/wp-content/uploads/2022/02/mostrito.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_most001_id", response.body.id);
+    client.log("✅ MOST001 ID: " + response.body.id);
+%}
+
+### 2.7 Parrilla (PARR001)
+# @name prodPolParr001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Parrilla",
+  "descripcion": "Parrilla mixta de carnes",
+  "codigo": "PARR001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "PARRILLAS",
+  "tipo": "ELABORADO",
+  "precioVenta": 18.00,
+  "imagenUrl": "https://cocinaperuana.espaciolatino.com/recetas-de-res/img600/parrillada.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_parr001_id", response.body.id);
+    client.log("✅ PARR001 ID: " + response.body.id);
+%}
+
+### 2.8 Parrilla Junior (PARRJ001)
+# @name prodPolParrj001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Parrilla Junior",
+  "descripcion": "Parrilla junior para una persona",
+  "codigo": "PARRJ001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "PARRILLAS",
+  "tipo": "ELABORADO",
+  "precioVenta": 12.00,
+  "imagenUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/XLMFsNavD8MyqZPPp-2400-x.webp"
+}
+
+> {%
+    client.global.set("prod_pol_parrj001_id", response.body.id);
+    client.log("✅ PARRJ001 ID: " + response.body.id);
+%}
+
+### 2.9 Lomo Saltado Especial (LOME001)
+# @name prodPolLome001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Lomo Saltado Especial",
+  "descripcion": "Lomo saltado con arroz y papas",
+  "codigo": "LOME001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 15.00,
+  "imagenUrl": "https://www.recetasnestle.com.pe/sites/default/files/srh_recipes/d0bd5fbfcbb5231c896b8d33ff171a29.png"
+}
+
+> {%
+    client.global.set("prod_pol_lome001_id", response.body.id);
+    client.log("✅ LOME001 ID: " + response.body.id);
+%}
+
+### 2.10 Chaufa Económico (CHAE001)
+# @name prodPolChae001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Chaufa Económico",
+  "descripcion": "Arroz chaufa económico",
+  "codigo": "CHAE001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "CHAUFAS",
+  "tipo": "ELABORADO",
+  "precioVenta": 10.00,
+  "imagenUrl": "https://misprimerostres.org/wp-content/uploads/2021/05/ARROZ-CHAUDA-PJ-02.png"
+}
+
+> {%
+    client.global.set("prod_pol_chae001_id", response.body.id);
+    client.log("✅ CHAE001 ID: " + response.body.id);
+%}
+
+### 2.11 Chaufa Especial (CHAS001)
+# @name prodPolChas001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Chaufa Especial",
+  "descripcion": "Arroz chaufa especial con pollo y camarón",
+  "codigo": "CHAS001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "CHAUFAS",
+  "tipo": "ELABORADO",
+  "precioVenta": 15.00,
+  "imagenUrl": "https://chifaperuanomadrid.com/wp-content/uploads/2020/03/CHAUFA-ESPECIAL.png"
+}
+
+> {%
+    client.global.set("prod_pol_chas001_id", response.body.id);
+    client.log("✅ CHAS001 ID: " + response.body.id);
+%}
+
+### 2.12 Aeropuerto (AER001)
+# @name prodPolAer001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Aeropuerto",
+  "descripcion": "Aeropuerto con tallarines y arroz",
+  "codigo": "AER001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "CHAUFAS",
+  "tipo": "ELABORADO",
+  "precioVenta": 15.00,
+  "imagenUrl": "https://i.ytimg.com/vi/KfM8UjY-lHs/maxresdefault.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_aer001_id", response.body.id);
+    client.log("✅ AER001 ID: " + response.body.id);
+%}
+
+### 2.13 Tallarín Saltado (TAS001)
+# @name prodPolTas001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Tallarín Saltado",
+  "descripcion": "Tallarines saltados con pollo y verduras",
+  "codigo": "TAS001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 15.00,
+  "imagenUrl": "https://comedera.com/wp-content/uploads/sites/9/2021/08/tallarines-saltados-peruanos.jpg?w=4096"
+}
+
+> {%
+    client.global.set("prod_pol_tas001_id", response.body.id);
+    client.log("✅ TAS001 ID: " + response.body.id);
+%}
+
+### 2.14 Limonada (LIM001)
+# @name prodPolLim001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Limonada",
+  "descripcion": "Limonada fresca natural",
+  "codigo": "LIM001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "REFRESCOS",
+  "tipo": "BEBIDA",
+  "precioVenta": 12.00,
+  "imagenUrl": "https://comedera.com/wp-content/uploads/sites/9/2022/04/Limonada-shutterstock_379385302.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_lim001_id", response.body.id);
+    client.log("✅ LIM001 ID: " + response.body.id);
+%}
+
+### 2.15 Chicha Morada (CHM001)
+# @name prodPolChm001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Chicha Morada",
+  "descripcion": "Chicha morada tradicional",
+  "codigo": "CHM001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "REFRESCOS",
+  "tipo": "BEBIDA",
+  "precioVenta": 12.00,
+  "imagenUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/yrbW8Yx7aj3GPTXdP-2400-x.webp"
+}
+
+> {%
+    client.global.set("prod_pol_chm001_id", response.body.id);
+    client.log("✅ CHM001 ID: " + response.body.id);
+%}
+
+### 2.16 Pisco Sour (PS001)
+# @name prodPolPs001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pisco Sour",
+  "descripcion": "Pisco sour tradicional peruano",
+  "codigo": "PS001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "LICORES",
+  "tipo": "BEBIDA",
+  "precioVenta": 10.00,
+  "imagenUrl": "https://recetasdecocina.elmundo.es/wp-content/uploads/2022/05/pisco-sour.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_ps001_id", response.body.id);
+    client.log("✅ PS001 ID: " + response.body.id);
+%}
+
+### 2.17 Cerveza Cristal (CC001)
+# @name prodPolCc001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Cerveza Cristal",
+  "descripcion": "Cerveza Cristal peruana",
+  "codigo": "CC001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "LICORES",
+  "tipo": "BEBIDA",
+  "precioVenta": 8.00,
+  "imagenUrl": "https://x-tremetourbulencia.com/wp-content/uploads/2025/07/cerveza_cristal.webp"
+}
+
+> {%
+    client.global.set("prod_pol_cc001_id", response.body.id);
+    client.log("✅ CC001 ID: " + response.body.id);
+%}
+
+### 2.18 Maracuyá (MAR001)
+# @name prodPolMar001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Maracuyá",
+  "descripcion": "Jugo de maracuyá natural",
+  "codigo": "MAR001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "REFRESCOS",
+  "tipo": "BEBIDA",
+  "precioVenta": 12.00,
+  "imagenUrl": "https://fedecocina.net/static/33662ce058ec35db6ed547ab194761b6/02dff/jugo-de-maracuy%C3%A1-1x1.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_mar001_id", response.body.id);
+    client.log("✅ MAR001 ID: " + response.body.id);
+%}
+
+### 2.19 Piña Colada (PIN001)
+# @name prodPolPin001
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Piña Colada",
+  "descripcion": "Cóctel piña colada con ron",
+  "codigo": "PIN001",
+  "sedeCocinaId": "{{sede_polleria_id}}",
+  "categoria": "LICORES",
+  "tipo": "BEBIDA",
+  "precioVenta": 15.00,
+  "imagenUrl": "https://hosteleriaecuador.com/wp-content/uploads/pina-colada.jpg"
+}
+
+> {%
+    client.global.set("prod_pol_pin001_id", response.body.id);
+    client.log("✅ PIN001 ID: " + response.body.id);
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PARTE 3: BATCH - RESTO DE PRODUCTOS RESTAURANTE
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 3.1 Batch productos adicionales Restaurante
+POST {{host}}/api/v1/productos/batch
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+[
+  {"nombre": "Mondonguito Italiano", "descripcion": "Mondonguito italiano tradicional", "codigo": "MON001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 28.00, "imagenUrl": "https://cloudfront-us-east-1.images.arcpublishing.com/infobae/AKS5CZE7OZBDZJ3YDXCL7VMXCY.jpg"},
+  {"nombre": "Arroz con Pollo", "descripcion": "Arroz con pollo tradicional peruano", "codigo": "ARP001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "CHAUFAS", "tipo": "ELABORADO", "precioVenta": 25.00, "imagenUrl": "https://www.comida-peruana.com/base/stock/Recipe/arroz-con-pollo/arroz-con-pollo_web.jpg.webp"},
+  {"nombre": "Patita de Chancho", "descripcion": "Patita de chancho con maní", "codigo": "PAT001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 27.00, "imagenUrl": "https://cdn0.recetasgratis.net/es/posts/0/9/4/patitas_con_mani_75490_paso_6_600.jpg"},
+  {"nombre": "Guiso de Pollo", "descripcion": "Estofado de pollo tradicional", "codigo": "GUI001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 24.00, "imagenUrl": "https://jameaperu.com/assets/images/estofado-de-pollo_800x534.webp"},
+  {"nombre": "Seco a la Huachana", "descripcion": "Seco preparado al estilo huachano", "codigo": "SEH001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 28.00, "imagenUrl": "https://www.lopesa.com/storage/recetas/May2022/dL6OPH4wi8jUHJd0NHUo.png"},
+  {"nombre": "Escabeche de Pollo", "descripcion": "Escabeche de pollo tradicional", "codigo": "ESC001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 25.00, "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMfW0qapl9xVqdWLAbdb8MbLu3Odarnwo3Hw&s"},
+  {"nombre": "Pollo a la Olla", "descripcion": "Pollo cocido a la olla con papas", "codigo": "POO001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "POLLOS", "tipo": "ELABORADO", "precioVenta": 25.00, "imagenUrl": "https://cdn0.recetasgratis.net/es/posts/8/8/2/pollo_a_la_olla_peruano_77288_orig.jpg"},
+  {"nombre": "Estofado de Pollo", "descripcion": "Estofado de pollo con papas y arroz", "codigo": "EST001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 26.00, "imagenUrl": "https://hiraoka.com.pe/media/mageplaza/blog/post/r/e/receta-de-estofado-de-pollo-como-hacer-estofado-de-pollo-facil-y-rapido.jpg"},
+  {"nombre": "Seco a la Norteña", "descripcion": "Seco preparado al estilo norteño", "codigo": "SEN001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 32.00, "imagenUrl": "https://i.ytimg.com/vi/rMsbGQ2xw-M/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA1VSUK1nRo80Bdwo12ASfldK6ofA"},
+  {"nombre": "Pollo a la Norteña", "descripcion": "Pollo preparado al estilo norteño", "codigo": "PN001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "POLLOS", "tipo": "ELABORADO", "precioVenta": 28.00, "imagenUrl": "https://i.ytimg.com/vi/485csw7G38c/maxresdefault.jpg"}
+]
+
+> {% client.log("✅ Batch Restaurante 1 creado"); %}
+
+### 3.2 Batch productos adicionales Restaurante 2
+POST {{host}}/api/v1/productos/batch
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+[
+  {"nombre": "Pollo al Ají", "descripcion": "Pollo en salsa de ají amarillo", "codigo": "PA001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "POLLOS", "tipo": "ELABORADO", "precioVenta": 27.00, "imagenUrl": "https://i.ytimg.com/vi/CAdLmZMPbCk/maxresdefault.jpg"},
+  {"nombre": "Rusa con Chuleta", "descripcion": "Ensalada rusa con chuleta", "codigo": "RUC001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 30.00, "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT0P9Cus-pseqAuNTR-BXKFwMk8th0pvvj5w&s"},
+  {"nombre": "Rusa con Pescado", "descripcion": "Ensalada rusa con pescado frito", "codigo": "RUP001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 32.00, "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs-Yo6PJTKIJK2U_TVYwVXd2ezXbNjKamtJw&s"},
+  {"nombre": "Pollo a la Huacatay", "descripcion": "Pollo en salsa de huacatay", "codigo": "PHU001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "POLLOS", "tipo": "ELABORADO", "precioVenta": 27.00, "imagenUrl": "https://i.ytimg.com/vi/fYN0ljqhy3s/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBhGQuSHChUIbH1WNcoTJ6hbmUAeg"},
+  {"nombre": "Pollo al Vino", "descripcion": "Pollo cocinado al vino", "codigo": "PV001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "POLLOS", "tipo": "ELABORADO", "precioVenta": 29.00, "imagenUrl": "https://i.ytimg.com/vi/6RLrJChedps/maxresdefault.jpg"},
+  {"nombre": "Adobo de Pollo", "descripcion": "Adobo de pollo tradicional", "codigo": "ADP001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 27.00, "imagenUrl": "https://i.blogs.es/7515b5/adobo-pollo-peruano/1200_900.jpg"},
+  {"nombre": "Lomo con Chaufa", "descripcion": "Lomo saltado con arroz chaufa", "codigo": "LOMC001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "CHAUFAS", "tipo": "ELABORADO", "precioVenta": 16.00, "imagenUrl": "https://tofuu.getjusto.com/orioneat-local/resized2/mCEqvd5PuXPvPJD48-2400-x.webp"},
+  {"nombre": "Ceviche con Chaufa", "descripcion": "Dúo de ceviche con arroz chaufa", "codigo": "CEC001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 42.00, "imagenUrl": "https://donangelo.pe/wp-content/uploads/2022/12/Duo-ceviche-con-chaufa-e1691952921153.jpg"},
+  {"nombre": "Pollo en Salsa de Maní", "descripcion": "Pollo en cremosa salsa de maní", "codigo": "PSM001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "POLLOS", "tipo": "ELABORADO", "precioVenta": 27.00, "imagenUrl": "https://buenazo.cronosmedia.glr.pe/original/2020/09/16/5f629c91236fde2e330a9451.jpg"},
+  {"nombre": "Seco a la Huachana", "descripcion": "Seco preparado al estilo huachano", "codigo": "SEH001", "sedeCocinaId": "{{sede_restaurante_id}}", "categoria": "SEGUNDOS", "tipo": "ELABORADO", "precioVenta": 28.00, "imagenUrl": "https://www.lopesa.com/storage/recetas/May2022/dL6OPH4wi8jUHJd0NHUo.png"}
+]
+
+> {% client.log("✅ Batch Restaurante 2 creado"); %}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PARTE 4: BATCH - RESTO DE PRODUCTOS POLLERÍA
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 4.1 Batch bebidas y adicionales Pollería
+POST {{host}}/api/v1/productos/batch
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+[
+  {"nombre": "Chaufa Intermedio", "descripcion": "Arroz chaufa intermedio", "codigo": "CHAI001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "CHAUFAS", "tipo": "ELABORADO", "precioVenta": 12.00, "imagenUrl": "https://www.mishkina.pe/assets/img/blog/14/1.jpg?1731630451"},
+  {"nombre": "Menú Chaufa", "descripcion": "Menú con chaufa de pollo y sopa", "codigo": "MECH001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "COMBOS", "tipo": "COMBO", "precioVenta": 10.00, "imagenUrl": "https://jardindeloto.pe/wp-content/uploads/banquete-chaufa-de-pollo-sopa.jpg"},
+  {"nombre": "Machu Picchu", "descripcion": "Cóctel Machu Picchu con licor", "codigo": "MP001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 15.00, "imagenUrl": "https://licoreriasunidas.pe/cdn/shop/articles/trago-coctel-machu-picchu_30796dda-ce9f-457b-82ac-96d527106dab.jpg?v=1762211663"},
+  {"nombre": "Machu Picchu Sin Licor", "descripcion": "Cóctel Machu Picchu sin alcohol", "codigo": "MPSL001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "REFRESCOS", "tipo": "BEBIDA", "precioVenta": 10.00, "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqV9IxpwqeucvZZOrUyR7Cekp96tnXxaJmbQ&s"},
+  {"nombre": "Daiquiri de Durazno", "descripcion": "Daiquiri de durazno con ron", "codigo": "DAI001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 15.00, "imagenUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi88bGLqGe68_ynSV0encw9KE7_V6kK2rX1g&s"},
+  {"nombre": "Laguna Azul", "descripcion": "Cóctel laguna azul", "codigo": "LA001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 10.00, "imagenUrl": "https://tragos.washkuapp.com/cdn-cgi/imagedelivery/APNgvbEQnqs0QABTHivMOg/5c4b0717-36e7-4d8f-7eb1-4fa67391e700/w=240"},
+  {"nombre": "Pantera Rosa", "descripcion": "Cóctel pantera rosa", "codigo": "PRR001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 15.00, "imagenUrl": "https://www.recetasnestle.com.mx/sites/default/files/srh_recipes/2d423b9342d071379118e91767ab133d.jpg"},
+  {"nombre": "Mojito", "descripcion": "Mojito cubano tradicional", "codigo": "MOJ001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 15.00, "imagenUrl": "https://www.malibudrinks.com/wp-content/uploads/2024/02/Malibu-Mojito-16x9-2-scaled.jpg"},
+  {"nombre": "Cerveza Pilsen", "descripcion": "Cerveza Pilsen Callao", "codigo": "CP001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 8.00, "imagenUrl": "https://www.miscostillitas.com/inicio/wp-content/uploads/2022/03/PILSEN.jpg"},
+  {"nombre": "Cerveza Cusqueña Trigo", "descripcion": "Cerveza Cusqueña de trigo", "codigo": "CCT001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "LICORES", "tipo": "BEBIDA", "precioVenta": 10.00, "imagenUrl": "https://delosi-pidelo.s3.amazonaws.com/chilis/products/cerveza-cusquena-de-trigo-310-ml-202501071828116057.jpg"}
+]
+
+> {% client.log("✅ Batch Pollería bebidas creado"); %}
+
+### 4.2 Batch refrescos y mates Pollería
+POST {{host}}/api/v1/productos/batch
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+[
+  {"nombre": "Maracumango", "descripcion": "Jugo de maracuyá y mango", "codigo": "MARA001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "REFRESCOS", "tipo": "BEBIDA", "precioVenta": 15.00, "imagenUrl": "https://414b1ed956.cbaul-cdnwnd.com/64eb20b52e21d51749e0bd731769d2f3/200000034-0de1e0de21/maracumango_1.jpeg?ph=414b1ed956"},
+  {"nombre": "Mate de Anís", "descripcion": "Mate de anís caliente", "codigo": "MAN001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "MATES", "tipo": "BEBIDA", "precioVenta": 2.00, "imagenUrl": "https://www.clarin.com/2023/03/12/o0v05eGUg_720x0__1.jpg"},
+  {"nombre": "Mate de Manzanilla", "descripcion": "Mate de manzanilla caliente", "codigo": "MMZ001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "MATES", "tipo": "BEBIDA", "precioVenta": 2.00, "imagenUrl": "https://www.eluniverso.com/resizer/XJfrzlMbxTFJWpyjvo__82AUORA=/arc-anglerfish-arc2-prod-eluniverso/public/LRQXBV46AZE5LL7X5UKG4OL2DE.jpg"},
+  {"nombre": "Mate de Té y Canela", "descripcion": "Mate de té negro con canela", "codigo": "MTC001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "MATES", "tipo": "BEBIDA", "precioVenta": 2.00, "imagenUrl": "https://especiasmontero.com/wp-content/uploads/2022/11/te-canela-1-500x500.jpg"},
+  {"nombre": "Mate de Coca", "descripcion": "Mate de hoja de coca", "codigo": "MCO001", "sedeCocinaId": "{{sede_polleria_id}}", "categoria": "MATES", "tipo": "BEBIDA", "precioVenta": 3.00, "imagenUrl": "https://perudelights.com/wp-content/uploads/2011/11/mate-de-coca3.jpg"}
+]
+
+> {% client.log("✅ Batch Pollería mates creado"); %}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### VERIFICACIÓN FINAL
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Listar productos de la sede Restaurante
+GET {{host}}/api/v1/productos?sedeCocinaId={{sede_restaurante_id}}&page=0&size=50
+Authorization: Bearer {{auth_token}}
+
+### Listar productos de la sede Pollería
+GET {{host}}/api/v1/productos?sedeCocinaId={{sede_polleria_id}}&page=0&size=50
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DE VARIABLES CREADAS (PARA PLANTILLAS Y PEDIDOS)
+### ═══════════════════════════════════════════════════════════════════════════════
+###
+### RESTAURANTE:
+### - prod_rest_cea001_id (Ceviche con Arroz Jardinera)
+### - prod_rest_lom001_id (Lomo Saltado)
+### - prod_rest_ajg001_id (Ají de Gallina)
+### - prod_rest_sec001_id (Seco de Pollo)
+### - prod_rest_tvc001_id (Tallarín Verde con Chuleta)
+### - prod_rest_tvp001_id (Tallarín Verde con Pollo)
+### - prod_rest_pol001_id (Pollo al Jugo)
+### - prod_rest_ph001_id (Pollo a la Huancaína)
+### - prod_rest_pb001_id (Pollo Broaster)
+### - prod_rest_pac001_id (Pachamanca a la Olla)
+### - prod_rest_chc001_id (Chicharrón Colorado)
+### - prod_rest_tfp001_id (Trucha Frita con Papas)
+### - prod_rest_lep001_id (Lentejas con Pescado)
+### - prod_rest_pfp001_id (Pescado Frito con Papas)
+### - prod_rest_par001_id (Puré con Asado de Res)
+###
+### POLLERÍA:
+### - prod_pol_p1_id (Pollo Entero)
+### - prod_pol_p2_id (1/2 Pollo)
+### - prod_pol_p4_id (1/4 Pollo)
+### - prod_pol_p8_id (1/8 Pollo)
+### - prod_pol_mos001_id (Mostrito)
+### - prod_pol_most001_id (Mostraso)
+### - prod_pol_parr001_id (Parrilla)
+### - prod_pol_parrj001_id (Parrilla Junior)
+### - prod_pol_lome001_id (Lomo Saltado Especial)
+### - prod_pol_chae001_id (Chaufa Económico)
+### - prod_pol_chas001_id (Chaufa Especial)
+### - prod_pol_aer001_id (Aeropuerto)
+### - prod_pol_tas001_id (Tallarín Saltado)
+### - prod_pol_lim001_id (Limonada)
+### - prod_pol_chm001_id (Chicha Morada)
+### - prod_pol_ps001_id (Pisco Sour)
+### - prod_pol_cc001_id (Cerveza Cristal)
+### - prod_pol_mar001_id (Maracuyá)
+### - prod_pol_pin001_id (Piña Colada)
+###

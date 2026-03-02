@@ -1,0 +1,99 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### LOGIN MOZOS - Para crear pedidos
+### 
+### Los pedidos deben ser creados por usuarios con rol MOZO, no por Admin
+### Ejecutar este archivo antes de los archivos de días (04, 05, 06, 07)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### LOGIN MOZO POLLERÍA 1 (Juan)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Login Mozo Pollería
+# @name loginMozoPolleria
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "11111111",
+  "password": "mozo123"
+}
+
+> {%
+    client.global.set("mozo_pol_token", response.body.token);
+    client.global.set("mozo_pol_id", response.body.userId);
+    client.log("✅ Login Mozo Pollería (Juan) - Token guardado");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### LOGIN MOZO RESTAURANTE 1 (Ana)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Login Mozo Restaurante
+# @name loginMozoRestaurante
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "55555555",
+  "password": "mozo123"
+}
+
+> {%
+    client.global.set("mozo_rest_token", response.body.token);
+    client.global.set("mozo_rest_id", response.body.userId);
+    client.log("✅ Login Mozo Restaurante (Ana) - Token guardado");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### LOGIN CAJERO POLLERÍA (María) - Para operaciones de caja si es necesario
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Login Cajero Pollería
+# @name loginCajeroPolleria
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "33333333",
+  "password": "caja123"
+}
+
+> {%
+    client.global.set("caja_pol_token", response.body.token);
+    client.log("✅ Login Cajero Pollería (María) - Token guardado");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### LOGIN CAJERO RESTAURANTE (Carmen)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Login Cajero Restaurante
+# @name loginCajeroRestaurante
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "77777777",
+  "password": "caja123"
+}
+
+> {%
+    client.global.set("caja_rest_token", response.body.token);
+    client.log("✅ Login Cajero Restaurante (Carmen) - Token guardado");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DE TOKENS CREADOS
+### ═══════════════════════════════════════════════════════════════════════════════
+###
+### - mozo_pol_token: Token para crear pedidos en Pollería
+### - mozo_rest_token: Token para crear pedidos en Restaurante
+### - caja_pol_token: Token para operaciones de caja en Pollería
+### - caja_rest_token: Token para operaciones de caja en Restaurante
+###
+### NOTA: Los pedidos DEBEN usar mozo_pol_token o mozo_rest_token
+###       Usar auth_token (Admin) dará error 403 Forbidden
+###

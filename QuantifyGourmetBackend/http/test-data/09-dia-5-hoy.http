@@ -1,0 +1,741 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - DÍA 5 (HOY) - DATOS VARIADOS Y REALISTAS
+### Fecha: 2026-02-02 (Fecha actual del sistema)
+### 
+### Este archivo incluye:
+### - Pedidos MESA, LLEVAR (para llevar), DELIVERY
+### - Mesas en estados: OCUPADA, LIBRE, RESERVADA
+### - Items mixtos (MESA + LLEVAR en mismo pedido)
+### - Actividad distribuida durante el día
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+@fecha_hoy = 2026-02-03
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### CONFIGURACIÓN INICIAL - Preparar mesas
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Marcar algunas mesas como RESERVADA (para simular reservas del día)
+### Mesa P-01 (Pollería) - Reservada para cena
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_01_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "RESERVADA"
+}
+
+> {% client.log("🪑 Mesa P-01 marcada como RESERVADA"); %}
+
+### Mesa R-05 (Restaurante) - Reservada
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_05_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "RESERVADA"
+}
+
+> {% client.log("🪑 Mesa R-05 marcada como RESERVADA"); %}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### APERTURA DE CAJAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Abrir Caja - Pollería
+# @name abrirCajaPolleriaHoy
+POST {{host}}/api/v1/caja/sede/{{sede_polleria_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoApertura": 500.00,
+  "notas": "Apertura turno mañana - HOY {{fecha_hoy}} 🚀"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("caja_polleria_hoy_id", response.body.id);
+        client.log("💰 Caja Pollería HOY abierta: " + response.body.id);
+    } else {
+        client.log("❌ Error abriendo caja Pollería: " + response.status);
+    }
+%}
+
+### 1.2 Abrir Caja - Restaurante
+# @name abrirCajaRestauranteHoy
+POST {{host}}/api/v1/caja/sede/{{sede_restaurante_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoApertura": 600.00,
+  "notas": "Apertura turno mañana - HOY {{fecha_hoy}} 🚀"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("caja_restaurante_hoy_id", response.body.id);
+        client.log("💰 Caja Restaurante HOY abierta: " + response.body.id);
+    } else {
+        client.log("❌ Error abriendo caja Restaurante: " + response.status);
+    }
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### CREAR Y PUBLICAR MENÚS DEL DÍA
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 Menú Pollería - Parrillera
+# @name crearMenuPolleriaHoy
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "sedeId": "{{sede_polleria_id}}",
+  "plantillaId": "{{plantilla_pol_parrilla_id}}",
+  "fechaInicio": "{{fecha_hoy}}",
+  "publicarInmediatamente": false
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("menu_polleria_hoy_id", response.body.id);
+        client.log("📋 Menú Pollería HOY creado");
+    }
+%}
+###
+POST {{host}}/api/v1/menus/{{menu_polleria_hoy_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### 2.2 Menú Restaurante - Carta Completa
+# @name crearMenuRestauranteHoy
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "sedeId": "{{sede_restaurante_id}}",
+  "plantillaId": "{{plantilla_rest_carta_id}}",
+  "fechaInicio": "{{fecha_hoy}}",
+  "publicarInmediatamente": false
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("menu_restaurante_hoy_id", response.body.id);
+        client.log("📋 Menú Restaurante HOY creado");
+    }
+%}
+###
+POST {{host}}/api/v1/menus/{{menu_restaurante_hoy_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PEDIDOS POLLERÍA - MAÑANA (12:00 - 15:00)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Pedido 1: Almuerzo ejecutivo - MESA (12:30 PM)
+# @name pedidoPolHoy1
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_03_id}}",
+  "mozoId": "{{mozo_polleria_1_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_lome001_id}}", "tipo": "MESA", "cantidad": 1},
+    {"productoId": "{{prod_pol_chm001_id}}", "tipo": "MESA", "cantidad": 1}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_hoy_1_id", response.body.id);
+        client.log("📝 [12:30] Pedido MESA Pollería #1 - Ejecutivo");
+    }
+%}
+
+### Marcar mesa como OCUPADA
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_03_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "OCUPADA"
+}
+
+### Enviar a cocina y pagar
+POST {{host}}/api/v1/pedidos/{{pedido_pol_hoy_1_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+
+POST {{host}}/api/v1/caja/{{caja_polleria_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_hoy_1_id}}",
+  "monto": 27.00,
+  "metodoPago": "EFECTIVO",
+  "montoRecibido": 30.00
+}
+
+### Liberar mesa después del pago
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_03_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "LIBRE"
+}
+
+### Pedido 2: Para llevar - LLEVAR (13:00 PM)
+# @name pedidoPolHoy2
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "LLEVAR",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mozoId": "{{mozo_polleria_1_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_p4_id}}", "tipo": "LLEVAR", "cantidad": 2, "notas": "Empaque separado"},
+    {"productoId": "{{prod_pol_chas001_id}}", "tipo": "LLEVAR", "cantidad": 1},
+    {"productoId": "{{prod_pol_mar001_id}}", "tipo": "LLEVAR", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_hoy_2_id", response.body.id);
+        client.log("📝 [13:00] Pedido LLEVAR Pollería #2 - Familia");
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_pol_hoy_2_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_polleria_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_hoy_2_id}}",
+  "monto": 51.00,
+  "metodoPago": "YAPE",
+  "referencia": "YAPEHOY001"
+}
+
+### Pedido 3: Mesa ocupada - Familia almorzando (13:30 PM)
+# @name pedidoPolHoy3
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_04_id}}",
+  "mozoId": "{{mozo_polleria_2_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_p1_id}}", "tipo": "MESA", "cantidad": 1},
+    {"productoId": "{{prod_pol_mos001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_pol_chm001_id}}", "tipo": "MESA", "cantidad": 3}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_hoy_3_id", response.body.id);
+        client.log("📝 [13:30] Pedido MESA Pollería #3 - Familia grande");
+    }
+%}
+
+### Marcar mesa como OCUPADA (quedará ocupada por un rato)
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_04_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "OCUPADA"
+}
+
+POST {{host}}/api/v1/pedidos/{{pedido_pol_hoy_3_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+
+### Pedido 4: Mixto - MESA + items LLEVAR (14:00 PM)
+# @name pedidoPolHoy4
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_06_id}}",
+  "mozoId": "{{mozo_polleria_1_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_parr001_id}}", "tipo": "MESA", "cantidad": 1},
+    {"productoId": "{{prod_pol_cc001_id}}", "tipo": "MESA", "cantidad": 1},
+    {"productoId": "{{prod_pol_chae001_id}}", "tipo": "LLEVAR", "cantidad": 1, "notas": "Para la abuela que espera en casa"}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_hoy_4_id", response.body.id);
+        client.log("📝 [14:00] Pedido MIXTO Pollería #4 - Mesa + Para llevar");
+    }
+%}
+###
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_06_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "OCUPADA"
+}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_pol_hoy_4_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_polleria_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_hoy_4_id}}",
+  "monto": 43.00,
+  "metodoPago": "PLIN",
+  "referencia": "PLINHOY001"
+}
+
+### Liberar mesa
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_06_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "LIBRE"
+}
+
+### Pedido 5: Delivery - DELIVERY (14:30 PM)
+# @name pedidoPolHoy5
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "DELIVERY",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mozoId": "{{mozo_polleria_2_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_p2_id}}", "tipo": "DELIVERY", "cantidad": 1},
+    {"productoId": "{{prod_pol_most001_id}}", "tipo": "DELIVERY", "cantidad": 1},
+    {"productoId": "{{prod_pol_lim001_id}}", "tipo": "DELIVERY", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_hoy_5_id", response.body.id);
+        client.log("📝 [14:30] Pedido DELIVERY Pollería #5 - Casa");
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_pol_hoy_5_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_polleria_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_hoy_5_id}}",
+  "monto": 64.00,
+  "metodoPago": "TARJETA"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PEDIDOS RESTAURANTE - TARDE/NOCHES (19:00 - 22:00)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Pedido 6: Cena romántica - MESA (19:30 PM)
+# @name pedidoRestHoy1
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_04_id}}",
+  "mozoId": "{{mozo_restaurante_1_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_cea001_id}}", "tipo": "MESA", "cantidad": 1, "notas": "Ceviche bien helado"},
+    {"productoId": "{{prod_rest_tfp001_id}}", "tipo": "MESA", "cantidad": 1},
+    {"productoId": "{{prod_rest_pb001_id}}", "tipo": "MESA", "cantidad": 1}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_hoy_1_id", response.body.id);
+        client.log("📝 [19:30] Pedido MESA Restaurante #1 - Cena romántica");
+    }
+%}
+###
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_04_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "OCUPADA"
+}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_hoy_1_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_hoy_1_id}}",
+  "monto": 106.00,
+  "metodoPago": "TARJETA"
+}
+###
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_04_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "LIBRE"
+}
+
+### Pedido 7: Para llevar - LLEVAR (20:00 PM)
+# @name pedidoRestHoy2
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "LLEVAR",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mozoId": "{{mozo_restaurante_2_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_lom001_id}}", "tipo": "LLEVAR", "cantidad": 2, "notas": "Para llevar, sauce aparte"},
+    {"productoId": "{{prod_rest_tvc001_id}}", "tipo": "LLEVAR", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_hoy_2_id", response.body.id);
+        client.log("📝 [20:00] Pedido LLEVAR Restaurante #2 - Cena familiar");
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_hoy_2_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_hoy_2_id}}",
+  "monto": 140.00,
+  "metodoPago": "YAPE",
+  "referencia": "YAPEHOY002"
+}
+
+### Pedido 8: Grupo grande - MESA VIP ocupada (20:30 PM)
+# @name pedidoRestHoy3
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_08_id}}",
+  "mozoId": "{{mozo_restaurante_2_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_pac001_id}}", "tipo": "MESA", "cantidad": 3},
+    {"productoId": "{{prod_rest_ajg001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_rest_chc001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_rest_lep001_id}}", "tipo": "MESA", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_hoy_3_id", response.body.id);
+        client.log("📝 [20:30] Pedido MESA Restaurante #3 - Grupo VIP");
+    }
+%}
+###
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_08_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "OCUPADA"
+}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_hoy_3_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+
+
+
+### Pedido 9: Delivery - DELIVERY (21:00 PM)
+# @name pedidoRestHoy4
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "DELIVERY",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mozoId": "{{mozo_restaurante_1_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_pol001_id}}", "tipo": "DELIVERY", "cantidad": 1},
+    {"productoId": "{{prod_rest_sec001_id}}", "tipo": "DELIVERY", "cantidad": 1},
+    {"productoId": "{{prod_rest_par001_id}}", "tipo": "DELIVERY", "cantidad": 1}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_hoy_4_id", response.body.id);
+        client.log("📝 [21:00] Pedido DELIVERY Restaurante #4 - Criollo");
+    }
+%}
+
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_hoy_4_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_hoy_4_id}}",
+  "monto": 96.00,
+  "metodoPago": "PLIN",
+  "referencia": "PLINHOY002"
+}
+
+### Pedido 10: Mixto - MESA con bebidas para llevar (21:30 PM)
+# @name pedidoRestHoy5
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_02_id}}",
+  "mozoId": "{{mozo_restaurante_1_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_lom001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_rest_tvp001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_rest_cea001_id}}", "tipo": "LLEVAR", "cantidad": 1, "notas": "Ceviche para llevar de postre"}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_hoy_5_id", response.body.id);
+        client.log("📝 [21:30] Pedido MIXTO Restaurante #5 - Cena + Para llevar");
+    }
+%}
+###
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_02_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "OCUPADA"
+}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_hoy_5_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_hoy_5_id}}",
+  "monto": 177.00,
+  "metodoPago": "EFECTIVO",
+  "montoRecibido": 180.00
+}
+
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_02_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "LIBRE"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### VERIFICACIÓN DE ESTADOS DE MESAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Ver resumen de mesas - Pollería
+GET {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}/resumen
+Authorization: Bearer {{auth_token}}
+
+### Ver resumen de mesas - Restaurante
+GET {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}/resumen
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### CIERRE DEL DÍA
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Pagar pedido pendiente de Restaurante (el VIP) antes de cerrar
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_hoy_3_id}}",
+  "monto": 348.00,
+  "metodoPago": "TARJETA"
+}
+
+### Liberar mesa VIP después del pago
+PATCH {{host}}/api/v1/mesas/{{mesa_rest_08_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "LIBRE"
+}
+
+### Marcar mesa de Pollería como libre (si estaba ocupada)
+PATCH {{host}}/api/v1/mesas/{{mesa_pol_04_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "estado": "LIBRE"
+}
+
+### Movimientos de caja
+POST {{host}}/api/v1/caja/{{caja_polleria_hoy_id}}/movimiento
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "SALIDA",
+  "monto": 50.00,
+  "concepto": "Compra de insumos cocina",
+  "metodoPago": "EFECTIVO"
+}
+
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/movimiento
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "SALIDA",
+  "monto": 75.00,
+  "concepto": "Pago delivery externo",
+  "metodoPago": "EFECTIVO"
+}
+
+### Cerrar Cajas
+POST {{host}}/api/v1/caja/{{caja_polleria_hoy_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoCierre": 620.00,
+  "arqueoEfectivo": {
+    "billetes_100": 6,
+    "billetes_50": 0,
+    "billetes_20": 1,
+    "billetes_10": 0,
+    "billetes_5": 0,
+    "monedas_1": 0
+  },
+  "notas": "Cierre HOY {{fecha_hoy}} - Buen día de ventas mixtas! 🎉"
+}
+
+POST {{host}}/api/v1/caja/{{caja_restaurante_hoy_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoCierre": 1200.00,
+  "arqueoEfectivo": {
+    "billetes_100": 11,
+    "billetes_50": 2,
+    "billetes_20": 0,
+    "billetes_10": 3,
+    "billetes_5": 1,
+    "monedas_1": 0
+  },
+  "notas": "Cierre HOY {{fecha_hoy}} - Excelente noche! 🎉"
+}
+
+### Finalizar Menús
+POST {{host}}/api/v1/menus/{{menu_polleria_hoy_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+POST {{host}}/api/v1/menus/{{menu_restaurante_hoy_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DÍA HOY ({{fecha_hoy}}) - DATOS VARIADOS
+### ═══════════════════════════════════════════════════════════════════════════════
+###
+### 📊 TIPOS DE PEDIDOS CREADOS:
+###
+### POLLERÍA (5 pedidos):
+### ├─ [12:30] Pedido #1 - MESA (Ejecutivo) - Efectivo
+### ├─ [13:00] Pedido #2 - LLEVAR (Familia) - Yape
+### ├─ [13:30] Pedido #3 - MESA (Familia grande) - Ocupada luego libre
+### ├─ [14:00] Pedido #4 - MIXTO (Mesa + Para llevar) - Plin
+### └─ [14:30] Pedido #5 - DELIVERY (Casa) - Tarjeta
+###
+### RESTAURANTE (5 pedidos):
+### ├─ [19:30] Pedido #1 - MESA (Cena romántica) - Tarjeta
+### ├─ [20:00] Pedido #2 - LLEVAR (Cena familiar) - Yape
+### ├─ [20:30] Pedido #3 - MESA VIP (Grupo grande) - Tarjeta - Ocupada luego libre
+### ├─ [21:00] Pedido #4 - DELIVERY (Criollo) - Plin
+### └─ [21:30] Pedido #5 - MIXTO (Cena + Para llevar) - Efectivo
+###
+### 🪑 ESTADOS DE MESAS:
+### ├─ P-01: RESERVADA (inicio del día)
+### ├─ P-04: LIBRE (estuvo OCUPADA durante almuerzo)
+### ├─ P-05: RESERVADA (inicio del día)
+### ├─ R-08: LIBRE (estuvo OCUPADA durante cena VIP)
+### └─ Varias mesas rotaron entre LIBRE ↔ OCUPADA
+###
+### 💰 TOTALES ESTIMADOS:
+### ├─ Pollería: S/ 285.00 (5 pedidos)
+### ├─ Restaurante: S/ 867.00 (5 pedidos)
+### └─ TOTAL HOY: S/ 1,152.00
+###
+### 🎯 USAR PARA TESTEAR:
+### ├─ Dashboard con múltiples tipos de pedidos
+### ├─ Vista de mesas con estados dinámicos
+### ├─ Reportes por tipo de pedido (MESA/LLEVAR/DELIVERY)
+### ├─ Filtrar pedidos por hora del día
+### └─ Simulación de operación real completa
+###

@@ -1,0 +1,73 @@
+### ============================================
+### MESAS - GESTIÓN VISUAL (CANVAS)
+### ============================================
+
+### Listar Mesas por Sede (Trae coordenadas)
+GET {{host}}/api/v1/mesas/sede/{{sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Crear Nueva Mesa con Datos de Layout
+# @name createMesaVisual
+POST {{host}}/api/v1/mesas/sede/{{sede_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "numero": "V-01",
+  "capacidad": 2,
+  "ubicacion": "Zona VIP",
+  "posX": 450.5,
+  "posY": 210.0,
+  "rotation": 15.0,
+  "width": 80.0,
+  "height": 80.0,
+  "forma": "REDONDA"
+}
+
+> {%
+    client.global.set("temp_mesa_id", response.body.id);
+    client.log("ID de la mesa visual creada: " + response.body.id);
+%}
+
+### Actualizar Posición y Forma (Mesa Designer)
+PUT {{host}}/api/v1/mesas/{{temp_mesa_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "numero": "V-01-Edit",
+  "capacidad": 4,
+  "ubicacion": "Zona VIP Premium",
+  "posX": 500.0,
+  "posY": 250.0,
+  "rotation": 0.0,
+  "width": 120.0,
+  "height": 120.0,
+  "forma": "CUADRADA"
+}
+
+### ============================================
+### MESAS - FLUJO DE NEGOCIO
+### ============================================
+
+### Cambiar a Ocupada (Al abrir pedido)
+PATCH {{host}}/api/v1/mesas/{{temp_mesa_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "estado": "OCUPADA"
+}
+
+### Cambiar a Libre (Al cerrar cuenta/pago)
+PATCH {{host}}/api/v1/mesas/{{temp_mesa_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "estado": "LIBRE"
+}
+
+### Resumen de Sede
+GET {{host}}/api/v1/mesas/sede/{{sede_id}}/resumen
+Authorization: Bearer {{auth_token}}

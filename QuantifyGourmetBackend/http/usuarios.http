@@ -1,0 +1,70 @@
+### Usuarios - Listar todos los usuarios activos
+GET {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Obtener por ID
+GET {{host}}/api/v1/usuarios/{{userId}}
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Crear nuevo usuario (Mozo)
+# @name createUsuario
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "dni": "88887777",
+  "password": "password123",
+  "nombres": "Pedro",
+  "apellidos": "Pica Piedra",
+  "rol": "MOZO",
+  "sedeId": "{{sede_id}}"
+}
+
+> {%
+    client.global.set("temp_user_id", response.body.id);
+    client.log("ID del nuevo usuario guardado: " + response.body.id);
+%}
+
+### Usuarios - Actualizar usuario
+PUT {{host}}/api/v1/usuarios/{{temp_user_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombres": "Pedro Pablo",
+  "apellidos": "Mármol",
+  "password": "",
+  "rol": "CAJA",
+  "sedeId": "{{sede_id}}"
+}
+
+### Usuarios - Listar por Sede
+GET {{host}}/api/v1/usuarios/sede/{{sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Eliminar (Lógico)
+DELETE {{host}}/api/v1/usuarios/{{temp_user_id}}
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Listar incluyendo inactivos
+GET {{host}}/api/v1/usuarios?incluirInactivos=true
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Listar por estado
+GET {{host}}/api/v1/usuarios?estado=SUSPENDIDO&incluirInactivos=true
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Restaurar usuario
+PATCH {{host}}/api/v1/usuarios/{{temp_user_id}}/restore
+Authorization: Bearer {{auth_token}}
+
+### Usuarios - Cambiar estado de cuenta
+PATCH {{host}}/api/v1/usuarios/{{temp_user_id}}/estado
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "estado": "SUSPENDIDO",
+  "motivo": "Falta administrativa"
+}

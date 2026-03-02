@@ -1,0 +1,706 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - SETUP INICIAL
+### 
+### INSTRUCCIONES:
+### 1. Ejecutar en orden de arriba hacia abajo
+### 2. Cada request guarda variables globales automáticamente
+### 3. Las sedes creadas: Pollería Principal y Restaurante Sala
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 0: Verificar estado del sistema
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 0.1 Verificar si está inicializado
+GET {{host}}/api/v1/setup/status
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 1: Crear Admin Inicial (SOLO SI NO EXISTEN USUARIOS)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Crear usuario admin
+# @name createAdmin
+POST {{host}}/api/v1/setup/admin
+Content-Type: {{contentType}}
+
+{
+  "dni": "12345678",
+  "password": "{{password}}",
+  "nombres": "Admin",
+  "apellidos": "Sistema"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+      client.global.set("admin_estado", response.body.estadoCuenta || "ACTIVO");
+      client.log("👑 Admin listo con estado: " + (response.body.estadoCuenta || "ACTIVO"));
+    } else {
+      client.log("⚠️ No se pudo crear admin: " + (response.body.message || "Error desconocido"));
+    }
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 2: Login como Admin
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 Login (guarda token)
+# @name loginAdmin
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "12345678",
+  "password": "{{password}}"
+}
+
+> {%
+    client.global.set("auth_token", response.body.token);
+    client.global.set("admin_id", response.body.userId);
+    client.log("✅ Admin logueado - Token guardado");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 3: Crear Sedes
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 3.1 Crear Sede Pollería
+# @name createSedePolleria
+POST {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pollos y parrillas",
+  "tipo": "POLLERIA",
+  "direccion": "Av. 28 de julio S/n",
+  "telefono": "978801132"
+}
+
+> {%
+    client.global.set("sede_id_polleria", response.body.id);
+    client.global.set("sede_polleria_id", response.body.id);
+    client.global.set("sede_polleria_nombre", response.body.nombre);
+    client.log("🏪 Sede Pollería creada: " + response.body.id);
+%}
+
+### 3.2 Crear Sede Restaurante
+# @name createSedeRestaurante
+POST {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Restaurante La Posada",
+  "tipo": "RESTAURANTE",
+  "direccion": "Av. Principal 125, Lima",
+  "telefono": "966123123"
+}
+
+> {%
+    client.global.set("sede_id_restaurante", response.body.id);
+    client.global.set("sede_restaurante_id", response.body.id);
+    client.global.set("sede_restaurante_nombre", response.body.nombre);
+    client.log("🏪 Sede Restaurante creada: " + response.body.id);
+%}
+
+### 3.1 Crear Sede Pollería
+# @name createSedeDelivery
+POST {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Delivery",
+  "tipo": "DELIVERY_HUB",
+  "direccion": "Testeo 12312312312 - Viques",
+  "telefono": "978801132,966852568"
+}
+
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 4: Crear Usuarios - POLLERÍA
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 4.1 Mozo 1 - Pollería (Juan)
+# @name createMozoPol1
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "11111111",
+  "password": "mozo123",
+  "nombres": "Juan",
+  "apellidos": "Pérez García",
+  "rol": "MOZO",
+  "sedeId": "{{sede_polleria_id}}"
+}
+
+> {%
+    client.global.set("mozo_polleria_1_id", response.body.id);
+    client.global.set("mozo_polleria_1_dni", response.body.dni);
+    client.global.set("mozo_polleria_1_estado", response.body.estadoCuenta);
+    client.global.set("mozo_polleria_1_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Mozo Pollería 1 (Juan) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### 4.2 Mozo 2 - Pollería (Pedro)
+# @name createMozoPol2
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "22222222",
+  "password": "mozo123",
+  "nombres": "Pedro",
+  "apellidos": "López Torres",
+  "rol": "MOZO",
+  "sedeId": "{{sede_polleria_id}}"
+}
+
+> {%
+    client.global.set("mozo_polleria_2_id", response.body.id);
+    client.global.set("mozo_polleria_2_dni", response.body.dni);
+    client.global.set("mozo_polleria_2_estado", response.body.estadoCuenta);
+    client.global.set("mozo_polleria_2_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Mozo Pollería 2 (Pedro) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### 4.3 Cajero - Pollería (María)
+# @name createCajaPol
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "33333333",
+  "password": "caja123",
+  "nombres": "María",
+  "apellidos": "Rodríguez Vega",
+  "rol": "CAJA",
+  "sedeId": "{{sede_polleria_id}}"
+}
+
+> {%
+    client.global.set("caja_polleria_id", response.body.id);
+    client.global.set("caja_polleria_dni", response.body.dni);
+    client.global.set("caja_polleria_estado", response.body.estadoCuenta);
+    client.global.set("caja_polleria_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Cajero Pollería (María) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### 4.4 Cocinero - Pollería (Carlos)
+# @name createCocineroPol
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "44444444",
+  "password": "cocina123",
+  "nombres": "Carlos",
+  "apellidos": "Mendoza Díaz",
+  "rol": "COCINERO",
+  "sedeId": "{{sede_polleria_id}}"
+}
+
+> {%
+    client.global.set("cocinero_polleria_id", response.body.id);
+    client.global.set("cocinero_polleria_estado", response.body.estadoCuenta);
+    client.global.set("cocinero_polleria_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Cocinero Pollería (Carlos) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 5: Crear Usuarios - RESTAURANTE
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 5.1 Mozo 1 - Restaurante (Ana)
+# @name createMozoRest1
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "55555555",
+  "password": "mozo123",
+  "nombres": "Ana",
+  "apellidos": "Castro Flores",
+  "rol": "MOZO",
+  "sedeId": "{{sede_restaurante_id}}"
+}
+
+> {%
+    client.global.set("mozo_restaurante_1_id", response.body.id);
+    client.global.set("mozo_restaurante_1_dni", response.body.dni);
+    client.global.set("mozo_restaurante_1_estado", response.body.estadoCuenta);
+    client.global.set("mozo_restaurante_1_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Mozo Restaurante 1 (Ana) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### 5.2 Mozo 2 - Restaurante (Luis)
+# @name createMozoRest2
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "66666666",
+  "password": "mozo123",
+  "nombres": "Luis",
+  "apellidos": "Hernández Ruiz",
+  "rol": "MOZO",
+  "sedeId": "{{sede_restaurante_id}}"
+}
+
+> {%
+    client.global.set("mozo_restaurante_2_id", response.body.id);
+    client.global.set("mozo_restaurante_2_dni", response.body.dni);
+    client.global.set("mozo_restaurante_2_estado", response.body.estadoCuenta);
+    client.global.set("mozo_restaurante_2_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Mozo Restaurante 2 (Luis) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### 5.3 Cajero - Restaurante (Carmen)
+# @name createCajaRest
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "77777777",
+  "password": "caja123",
+  "nombres": "Carmen",
+  "apellidos": "Vargas Luna",
+  "rol": "CAJA",
+  "sedeId": "{{sede_restaurante_id}}"
+}
+
+> {%
+    client.global.set("caja_restaurante_id", response.body.id);
+    client.global.set("caja_restaurante_dni", response.body.dni);
+    client.global.set("caja_restaurante_estado", response.body.estadoCuenta);
+    client.global.set("caja_restaurante_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Cajero Restaurante (Carmen) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### 5.4 Cocinero - Restaurante (Roberto)
+# @name createCocineroRest
+POST {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "dni": "88888888",
+  "password": "cocina123",
+  "nombres": "Roberto",
+  "apellidos": "Silva Campos",
+  "rol": "COCINERO",
+  "sedeId": "{{sede_restaurante_id}}"
+}
+
+> {%
+    client.global.set("cocinero_restaurante_id", response.body.id);
+    client.global.set("cocinero_restaurante_estado", response.body.estadoCuenta);
+    client.global.set("cocinero_restaurante_estado_actualizado_at", response.body.estadoActualizadoAt || "");
+    client.log("👤 Cocinero Restaurante (Roberto) creado - Estado: " + response.body.estadoCuenta);
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 6: Crear Mesas - POLLERÍA (8 mesas)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 6.1 Mesa P-01 (Terraza)
+# @name createMesaPol1
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-01",
+  "capacidad": 4,
+  "ubicacion": "Terraza",
+  "posX": 100.0,
+  "posY": 100.0,
+  "forma": "REDONDA",
+  "width": 80.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_pol_01_id", response.body.id);
+    client.log("🪑 Mesa P-01 creada");
+%}
+
+### 6.2 Mesa P-02 (Terraza)
+# @name createMesaPol2
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-02",
+  "capacidad": 4,
+  "ubicacion": "Terraza",
+  "posX": 200.0,
+  "posY": 100.0,
+  "forma": "REDONDA",
+  "width": 80.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_pol_02_id", response.body.id);
+    client.log("🪑 Mesa P-02 creada");
+%}
+
+### 6.3 Mesa P-03 (Salón Principal)
+# @name createMesaPol3
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-03",
+  "capacidad": 6,
+  "ubicacion": "Salón Principal",
+  "posX": 350.0,
+  "posY": 150.0,
+  "forma": "RECTANGULAR",
+  "width": 120.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_pol_03_id", response.body.id);
+    client.log("🪑 Mesa P-03 creada");
+%}
+
+### 6.4 Mesa P-04 (Salón Principal)
+# @name createMesaPol4
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-04",
+  "capacidad": 6,
+  "ubicacion": "Salón Principal",
+  "posX": 350.0,
+  "posY": 250.0,
+  "forma": "RECTANGULAR",
+  "width": 120.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_pol_04_id", response.body.id);
+    client.log("🪑 Mesa P-04 creada");
+%}
+
+### 6.5 Mesa P-05 (Salón Principal)
+# @name createMesaPol5
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-05",
+  "capacidad": 8,
+  "ubicacion": "Salón Principal",
+  "posX": 350.0,
+  "posY": 350.0,
+  "forma": "RECTANGULAR",
+  "width": 140.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_pol_05_id", response.body.id);
+    client.log("🪑 Mesa P-05 creada");
+%}
+
+### 6.6 Mesa P-06 (Barra)
+# @name createMesaPol6
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-06",
+  "capacidad": 2,
+  "ubicacion": "Barra",
+  "posX": 50.0,
+  "posY": 300.0,
+  "forma": "REDONDA",
+  "width": 60.0,
+  "height": 60.0
+}
+
+> {%
+    client.global.set("mesa_pol_06_id", response.body.id);
+    client.log("🪑 Mesa P-06 creada");
+%}
+
+### 6.7 Mesa P-07 (Barra)
+# @name createMesaPol7
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-07",
+  "capacidad": 2,
+  "ubicacion": "Barra",
+  "posX": 50.0,
+  "posY": 400.0,
+  "forma": "REDONDA",
+  "width": 60.0,
+  "height": 60.0
+}
+
+> {%
+    client.global.set("mesa_pol_07_id", response.body.id);
+    client.log("🪑 Mesa P-07 creada");
+%}
+
+### 6.8 Mesa P-08 (VIP)
+# @name createMesaPol8
+POST {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "P-08",
+  "capacidad": 10,
+  "ubicacion": "Zona VIP",
+  "posX": 550.0,
+  "posY": 200.0,
+  "forma": "RECTANGULAR",
+  "width": 160.0,
+  "height": 100.0
+}
+
+> {%
+    client.global.set("mesa_pol_08_id", response.body.id);
+    client.log("🪑 Mesa P-08 (VIP) creada");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 7: Crear Mesas - RESTAURANTE (8 mesas)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 7.1 Mesa R-01 (Salón Principal)
+# @name createMesaRest1
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-01",
+  "capacidad": 4,
+  "ubicacion": "Salón Principal",
+  "posX": 100.0,
+  "posY": 100.0,
+  "forma": "REDONDA",
+  "width": 80.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_rest_01_id", response.body.id);
+    client.log("🪑 Mesa R-01 creada");
+%}
+
+### 7.2 Mesa R-02 (Salón Principal)
+# @name createMesaRest2
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-02",
+  "capacidad": 4,
+  "ubicacion": "Salón Principal",
+  "posX": 200.0,
+  "posY": 100.0,
+  "forma": "REDONDA",
+  "width": 80.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_rest_02_id", response.body.id);
+    client.log("🪑 Mesa R-02 creada");
+%}
+
+### 7.3 Mesa R-03 (Salón Principal)
+# @name createMesaRest3
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-03",
+  "capacidad": 6,
+  "ubicacion": "Salón Principal",
+  "posX": 350.0,
+  "posY": 100.0,
+  "forma": "RECTANGULAR",
+  "width": 120.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_rest_03_id", response.body.id);
+    client.log("🪑 Mesa R-03 creada");
+%}
+
+### 7.4 Mesa R-04 (Ventanal)
+# @name createMesaRest4
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-04",
+  "capacidad": 2,
+  "ubicacion": "Ventanal",
+  "posX": 500.0,
+  "posY": 100.0,
+  "forma": "REDONDA",
+  "width": 70.0,
+  "height": 70.0
+}
+
+> {%
+    client.global.set("mesa_rest_04_id", response.body.id);
+    client.log("🪑 Mesa R-04 creada");
+%}
+
+### 7.5 Mesa R-05 (Ventanal)
+# @name createMesaRest5
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-05",
+  "capacidad": 2,
+  "ubicacion": "Ventanal",
+  "posX": 600.0,
+  "posY": 100.0,
+  "forma": "REDONDA",
+  "width": 70.0,
+  "height": 70.0
+}
+
+> {%
+    client.global.set("mesa_rest_05_id", response.body.id);
+    client.log("🪑 Mesa R-05 creada");
+%}
+
+### 7.6 Mesa R-06 (Terraza)
+# @name createMesaRest6
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-06",
+  "capacidad": 8,
+  "ubicacion": "Terraza",
+  "posX": 150.0,
+  "posY": 350.0,
+  "forma": "RECTANGULAR",
+  "width": 140.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_rest_06_id", response.body.id);
+    client.log("🪑 Mesa R-06 creada");
+%}
+
+### 7.7 Mesa R-07 (Terraza)
+# @name createMesaRest7
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-07",
+  "capacidad": 4,
+  "ubicacion": "Terraza",
+  "posX": 350.0,
+  "posY": 350.0,
+  "forma": "REDONDA",
+  "width": 80.0,
+  "height": 80.0
+}
+
+> {%
+    client.global.set("mesa_rest_07_id", response.body.id);
+    client.log("🪑 Mesa R-07 creada");
+%}
+
+### 7.8 Mesa R-08 (VIP)
+# @name createMesaRest8
+POST {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "numero": "R-08",
+  "capacidad": 12,
+  "ubicacion": "Zona VIP",
+  "posX": 550.0,
+  "posY": 350.0,
+  "forma": "RECTANGULAR",
+  "width": 180.0,
+  "height": 100.0
+}
+
+> {%
+    client.global.set("mesa_rest_08_id", response.body.id);
+    client.log("🪑 Mesa R-08 (VIP) creada");
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### VERIFICACIÓN FINAL
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Listar todas las sedes
+GET {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+
+### Listar usuarios por sede - Pollería
+GET {{host}}/api/v1/usuarios/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+
+### Listar usuarios por sede - Restaurante
+GET {{host}}/api/v1/usuarios/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+
+### Listar usuarios por estado - ACTIVO
+GET {{host}}/api/v1/usuarios?estado=ACTIVO&incluirInactivos=true
+Authorization: Bearer {{auth_token}}
+
+### Listar usuarios por estado - SUSPENDIDO
+GET {{host}}/api/v1/usuarios?estado=SUSPENDIDO&incluirInactivos=true
+Authorization: Bearer {{auth_token}}
+
+### Listar usuarios por estado - INACTIVO
+GET {{host}}/api/v1/usuarios?estado=INACTIVO&incluirInactivos=true
+Authorization: Bearer {{auth_token}}
+
+### Resumen de mesas - Pollería
+GET {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}/resumen
+Authorization: Bearer {{auth_token}}
+
+### Resumen de mesas - Restaurante
+GET {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}/resumen
+Authorization: Bearer {{auth_token}}

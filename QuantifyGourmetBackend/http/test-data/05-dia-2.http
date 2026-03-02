@@ -1,0 +1,407 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - DÍA 2 DE OPERACIÓN
+### Fecha: 2026-01-28 (Martes)
+### 
+### Variación: Usar plantilla diferente, otros productos
+### 5 pedidos: 2 Pollería, 3 Restaurante
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+@fecha_dia2 = 2026-02-02
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 1: ABRIR CAJAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Abrir Caja - Pollería
+# @name abrirCajaPolleriaD2
+POST {{host}}/api/v1/caja/sede/{{sede_polleria_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoApertura": 250.00,
+  "notas": "Apertura turno mañana - Martes {{fecha_dia2}}"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("caja_polleria_d2_id", response.body.id);
+        client.log("💰 Caja Pollería Día 2 abierta: " + response.body.id);
+    } else {
+        client.log("❌ Error abriendo caja Pollería: " + response.status);
+        client.log("Respuesta: " + JSON.stringify(response.body));
+    }
+%}
+
+### 1.2 Abrir Caja - Restaurante
+# @name abrirCajaRestauranteD2
+POST {{host}}/api/v1/caja/sede/{{sede_restaurante_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoApertura": 350.00,
+  "notas": "Apertura turno mañana - Martes {{fecha_dia2}}"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("caja_restaurante_d2_id", response.body.id);
+        client.log("💰 Caja Restaurante Día 2 abierta: " + response.body.id);
+    } else {
+        client.log("❌ Error abriendo caja Restaurante: " + response.status);
+        client.log("Respuesta: " + JSON.stringify(response.body));
+    }
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 2: CREAR Y PUBLICAR MENÚS (Plantillas diferentes)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 Crear Menú Pollería - Parrillero
+# @name crearMenuPolleriaD2
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "sedeId": "{{sede_polleria_id}}",
+  "plantillaId": "{{plantilla_pol_parrilla_id}}",
+  "fechaInicio": "{{fecha_dia2}}",
+  "publicarInmediatamente": false
+}
+
+> {%
+    client.global.set("menu_polleria_d2_id", response.body.id);
+%}
+
+### 2.2 Publicar Menú Pollería
+POST {{host}}/api/v1/menus/{{menu_polleria_d2_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### 2.3 Crear Menú Restaurante - Carta Completa
+# @name crearMenuRestauranteD2
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "sedeId": "{{sede_restaurante_id}}",
+  "plantillaId": "{{plantilla_rest_carta_id}}",
+  "fechaInicio": "{{fecha_dia2}}",
+  "publicarInmediatamente": false
+}
+
+> {%
+    client.global.set("menu_restaurante_d2_id", response.body.id);
+%}
+
+### 2.4 Publicar Menú Restaurante
+POST {{host}}/api/v1/menus/{{menu_restaurante_d2_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 3: PEDIDOS - POLLERÍA (2 pedidos)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 3.1 Pedido 1 - Parrilla (Mesa P-05, Mozo Pedro)
+# @name pedidoPolD2_1
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_05_id}}",
+  "mozoId": "{{mozo_polleria_2_id}}",
+  "items": [
+    {
+      "productoId": "{{prod_pol_parr001_id}}",
+      "tipo": "MESA",
+      "cantidad": 2
+    },
+    {
+      "productoId": "{{prod_pol_p4_id}}",
+      "tipo": "MESA",
+      "cantidad": 2
+    },
+    {
+      "productoId": "{{prod_pol_cc001_id}}",
+      "tipo": "MESA",
+      "cantidad": 4
+    }
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_d2_1_id", response.body.id);
+        client.log("📝 Pedido Pollería D2-1 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Pollería D2-1: " + response.status);
+    }
+%}
+
+### 3.2 Enviar y Pagar (Efectivo)
+POST {{host}}/api/v1/pedidos/{{pedido_pol_d2_1_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+
+### 3.3 Pagar
+POST {{host}}/api/v1/caja/{{caja_polleria_d2_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_d2_1_id}}",
+  "monto": 92.00,
+  "metodoPago": "EFECTIVO",
+  "montoRecibido": 100.00
+}
+
+### 3.4 Pedido 2 - Lomo (Mesa P-02, Mozo Juan)
+# @name pedidoPolD2_2
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_02_id}}",
+  "mozoId": "{{mozo_polleria_1_id}}",
+  "items": [
+    {
+      "productoId": "{{prod_pol_lome001_id}}",
+      "tipo": "MESA",
+      "cantidad": 3
+    },
+    {
+      "productoId": "{{prod_pol_pin001_id}}",
+      "tipo": "MESA",
+      "cantidad": 3
+    }
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_d2_2_id", response.body.id);
+        client.log("📝 Pedido Pollería D2-2 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Pollería D2-2: " + response.status);
+    }
+%}
+
+### 3.5 Enviar y Pagar (Yape)
+POST {{host}}/api/v1/pedidos/{{pedido_pol_d2_2_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+
+### 3.6 Pagar
+POST {{host}}/api/v1/caja/{{caja_polleria_d2_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_d2_2_id}}",
+  "monto": 90.00,
+  "metodoPago": "YAPE",
+  "referencia": "YAPE234567"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 4: PEDIDOS - RESTAURANTE (3 pedidos)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 4.1 Pedido 1 - Ceviche (Mesa R-04, Mozo Luis)
+# @name pedidoRestD2_1
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_04_id}}",
+  "mozoId": "{{mozo_restaurante_2_id}}",
+  "items": [
+    {
+      "productoId": "{{prod_rest_cea001_id}}",
+      "tipo": "MESA",
+      "cantidad": 1
+    }
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_d2_1_id", response.body.id);
+        client.log("📝 Pedido Restaurante D2-1 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Restaurante D2-1: " + response.status);
+    }
+%}
+
+### 4.2 Enviar y Pagar
+POST {{host}}/api/v1/pedidos/{{pedido_rest_d2_1_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+
+POST {{host}}/api/v1/caja/{{caja_restaurante_d2_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_d2_1_id}}",
+  "monto": 45.00,
+  "metodoPago": "EFECTIVO",
+  "montoRecibido": 50.00
+}
+
+### 4.3 Pedido 2 - Pachamanca (Mesa R-06, Mozo Ana)
+# @name pedidoRestD2_2
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_06_id}}",
+  "mozoId": "{{mozo_restaurante_1_id}}",
+  "items": [
+    {
+      "productoId": "{{prod_rest_pac001_id}}",
+      "tipo": "MESA",
+      "cantidad": 4
+    },
+    {
+      "productoId": "{{prod_rest_pb001_id}}",
+      "tipo": "MESA",
+      "cantidad": 2
+    }
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_d2_2_id", response.body.id);
+        client.log("📝 Pedido Restaurante D2-2 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Restaurante D2-2: " + response.status);
+    }
+%}
+
+### 4.4 Enviar y Pagar
+POST {{host}}/api/v1/pedidos/{{pedido_rest_d2_2_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+
+POST {{host}}/api/v1/caja/{{caja_restaurante_d2_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_d2_2_id}}",
+  "monto": 204.00,
+  "metodoPago": "TARJETA"
+}
+
+### 4.5 Pedido 3 - Tallarines (Mesa R-01, Mozo Luis)
+# @name pedidoRestD2_3
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_01_id}}",
+  "mozoId": "{{mozo_restaurante_2_id}}",
+  "items": [
+    {
+      "productoId": "{{prod_rest_tvc001_id}}",
+      "tipo": "MESA",
+      "cantidad": 2
+    },
+    {
+      "productoId": "{{prod_rest_tvp001_id}}",
+      "tipo": "MESA",
+      "cantidad": 2
+    }
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_d2_3_id", response.body.id);
+        client.log("📝 Pedido Restaurante D2-3 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Restaurante D2-3: " + response.status);
+    }
+%}
+
+### 4.6 Enviar y Pagar
+POST {{host}}/api/v1/pedidos/{{pedido_rest_d2_3_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+
+POST {{host}}/api/v1/caja/{{caja_restaurante_d2_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_d2_3_id}}",
+  "monto": 120.00,
+  "metodoPago": "PLIN",
+  "referencia": "PLIN345678"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 5: CERRAR CAJAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 5.1 Cerrar Caja - Pollería
+POST {{host}}/api/v1/caja/{{caja_polleria_d2_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoCierre": 432.00,
+  "arqueoEfectivo": {
+    "billetes_100": 4,
+    "billetes_50": 0,
+    "billetes_20": 1,
+    "billetes_10": 1
+  },
+  "notas": "Día 2 - Buenas ventas en parrillas"
+}
+
+### 5.2 Cerrar Caja - Restaurante
+POST {{host}}/api/v1/caja/{{caja_restaurante_d2_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoCierre": 719.00,
+  "arqueoEfectivo": {
+    "billetes_100": 6,
+    "billetes_50": 2,
+    "billetes_20": 0,
+    "billetes_10": 1
+  },
+  "notas": "Día 2 - Excelente día de carta completa"
+}
+
+### 5.3 Finalizar Menús
+POST {{host}}/api/v1/menus/{{menu_polleria_d2_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+POST {{host}}/api/v1/menus/{{menu_restaurante_d2_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DÍA 2
+### ═══════════════════════════════════════════════════════════════════════════════
+### ✅ Pollería: 2 pedidos - Total: S/ 182.00
+### ✅ Restaurante: 3 pedidos - Total: S/ 369.00
+###
+### SIGUIENTE: Ejecutar 06-dia-3.http

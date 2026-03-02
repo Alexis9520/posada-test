@@ -1,0 +1,81 @@
+### ============================================
+### PLANTILLAS DE MENÚ (EL MOLDE)
+### ============================================
+
+### 1. Listar Plantillas
+GET {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+
+### 2. Crear Nueva Plantilla
+# @name createPlantilla
+POST {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Menú Ejecutivo Martes",
+  "descripcion": "Menú estándar con platos criollos"
+}
+
+> {%
+    client.global.set("temp_plantilla_id", response.body.id);
+%}
+
+### 3. Agregar Item a Plantilla
+POST {{host}}/api/v1/menu-plantillas/{{temp_plantilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "productoId": "019c109c-3677-789a-9e1f-490351d48c8b",
+  "seccion": "Segundos",
+  "ordenVisual": 1
+}
+
+
+### ============================================
+### MENÚS DIARIOS (LA ACCIÓN)
+### ============================================
+
+### 4. Lanzar Menú desde Plantilla (Borrador)
+# @name createMenuDiario
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "sedeId": "{{sede_id}}",
+  "plantillaId": "{{temp_plantilla_id}}",
+  "fechaInicio": "2026-02-01",
+  "publicarInmediatamente": false
+}
+
+> {%
+    client.global.set("temp_menu_id", response.body.id);
+%}
+
+### 5. CLONAR MENÚ (El reciclaje inteligente) ♻️
+# Úsalo para copiar el menú de ayer para hoy
+POST {{host}}/api/v1/menus/{{temp_menu_id}}/clonar
+Authorization: Bearer {{auth_token}}
+
+### 6. Publicar Menú (¡A las tablets!) 🚀
+POST {{host}}/api/v1/menus/{{temp_menu_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### 7. Consultar Menú Activo (Lo que ve el mozo)
+GET {{host}}/api/v1/menus/sede/{{sede_id}}/activo
+Authorization: Bearer {{auth_token}}
+
+
+### ============================================
+### HISTORIAL Y CIERRE
+### ============================================
+
+### 8. Finalizar Menú (Cerrar el día)
+POST {{host}}/api/v1/menus/{{temp_menu_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+### 9. Historial de la Sede
+GET {{host}}/api/v1/menus/sede/{{sede_id}}/historial?desde=2026-01-01&hasta=2026-12-31
+Authorization: Bearer {{auth_token}}

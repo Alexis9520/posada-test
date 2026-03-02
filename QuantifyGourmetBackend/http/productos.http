@@ -1,0 +1,102 @@
+### ============================================
+### PRODUCTOS - CONSULTAS PAGINADAS Y FILTROS
+### ============================================
+
+### Listar Productos Paginados
+GET {{host}}/api/v1/productos?page=0&size=10
+Authorization: Bearer {{auth_token}}
+
+### Buscar Productos por Nombre
+GET {{host}}/api/v1/productos?nombre=Pollo
+Authorization: Bearer {{auth_token}}
+
+### Filtrar por Categoría y Tipo
+GET {{host}}/api/v1/productos?categoria=POLLOS&tipo=ELABORADO
+Authorization: Bearer {{auth_token}}
+
+### Filtrar por Sede de Cocina (Preparación)
+GET {{host}}/api/v1/productos?sedeCocinaId={{sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Resumen por Categoria (respeta filtros)
+GET {{host}}/api/v1/productos/resumen?nombre=pollo&sedeCocinaId={{sede_id}}&activo=true
+Authorization: Bearer {{auth_token}}
+
+
+### ============================================
+### PRODUCTOS - CRUD BÁSICO
+### ============================================
+
+### Crear Producto
+# @name createProducto
+POST {{host}}/api/v1/productos
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Ceviche Clásico",
+  "descripcion": "Ceviche de pescado fresco del día",
+  "codigo": "CEV001",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "precioVenta": 35.00,
+  "sedeCocinaId": "019c1098-45f7-7709-b06a-4b531f2bda87",
+  "imagenUrl": "https://tusitio.com/imagenes/ceviche-clasico.jpg"
+}
+
+### Actualizar Precio
+PATCH {{host}}/api/v1/productos/{{createProducto.response.body.id}}/precio
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nuevoPrecio": 38.00,
+  "motivo": "Subida de insumos"
+}
+
+### Actualizar Producto (Sin Precio)
+PUT {{host}}/api/v1/productos/{{createProducto.response.body.id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Ceviche Clásico Premium",
+  "descripcion": "Ceviche de pescado fresco premium con leche de tigre",
+  "codigo": "CEV001",
+  "categoria": "SEGUNDOS",
+  "tipo": "ELABORADO",
+  "sedeCocinaId": "019c1098-45f7-7709-b06a-4b531f2bda87"
+}
+
+### Listar Productos Inactivos
+GET {{host}}/api/v1/productos/inactivos
+Authorization: Bearer {{auth_token}}
+
+### Soft Delete
+DELETE {{host}}/api/v1/productos/{{createProducto.response.body.id}}
+Authorization: Bearer {{auth_token}}
+
+### Obtener Producto por ID
+GET {{host}}/api/v1/productos/{{createProducto.response.body.id}}
+Authorization: Bearer {{auth_token}}
+
+
+### ============================================
+### PRODUCTOS - BATCH (CREACIÓN POR LOTE)
+### ============================================
+
+### BATCH: JSON MÁXIMO
+POST {{host}}/api/v1/productos/batch
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+[
+  {
+    "nombre": "Pollo a la Brasa Medio",
+    "descripcion": "1/2 pollo con papas fritas",
+    "codigo": "POL001",
+    "categoria": "POLLOS",
+    "tipo": "ELABORADO",
+    "precioVenta": 45.00
+  }
+]

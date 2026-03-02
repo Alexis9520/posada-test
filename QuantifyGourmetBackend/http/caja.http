@@ -1,0 +1,46 @@
+### Listar Cajas de Sede
+GET {{host}}/api/v1/caja/sede/{{sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Abrir Caja
+# @name abrirCaja
+POST {{host}}/api/v1/caja/sede/{{sede_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "montoApertura": 100.00,
+  "notas": "Inicio de turno mañana"
+}
+
+###
+> {% client.global.set("caja_sesion_id", response.body.id); %}
+
+### Registrar Movimiento (Salida por compra insumos)
+POST {{host}}/api/v1/caja/{{caja_sesion_id}}/movimiento
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "tipo": "SALIDA",
+  "monto": 20.00,
+  "concepto": "Compra limones emergencia",
+  "metodoPago": "EFECTIVO"
+}
+
+### Ver pedidos anulados del turno de caja
+GET {{host}}/api/v1/caja/{{caja_sesion_id}}/pedidos-anulados
+Authorization: Bearer {{auth_token}}
+
+### Cerrar Caja
+POST {{host}}/api/v1/caja/{{caja_sesion_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "montoCierre": 80.00,
+  "arqueoEfectivo": {
+    "billetes_20": 4
+  },
+  "notas": "Todo cuadra"
+}

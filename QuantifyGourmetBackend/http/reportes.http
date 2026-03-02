@@ -1,0 +1,7 @@
+### Reporte de Ventas (Hoy)
+GET {{host}}/api/v1/reportes/ventas?fechaInicio=2024-01-01&fechaFin=2024-12-31&sedeId={{sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Top Productos Más Vendidos
+GET {{host}}/api/v1/reportes/top-productos?fechaInicio=2024-01-01&fechaFin=2024-12-31&limit=5
+Authorization: Bearer {{auth_token}}

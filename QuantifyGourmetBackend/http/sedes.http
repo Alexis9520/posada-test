@@ -1,0 +1,61 @@
+### Listar Sedes Activas
+GET {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+
+### Obtener Sede por ID
+GET {{host}}/api/v1/sedes/{{sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Crear Sede - Restaurante
+# @name createSedeRestaurante
+POST {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Restaurante Principal",
+  "tipo": "RESTAURANTE",
+  "direccion": "Av. Principal 123",
+  "telefono": "01-2345678"
+}
+
+> {%
+    client.global.set("temp_sede_id", response.body.id);
+    client.log("ID de la sede temporal guardada: " + response.body.id);
+%}
+
+### Actualizar Sede
+PUT {{host}}/api/v1/sedes/{{temp_sede_id}}
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Restaurante Principal Actualizado",
+  "tipo": "RESTAURANTE",
+  "direccion": "Av. Principal 123 - Local 2",
+  "telefono": "01-2345679"
+}
+
+### Eliminar Sede (Lógico)
+DELETE {{host}}/api/v1/sedes/{{temp_sede_id}}
+Authorization: Bearer {{auth_token}}
+
+### Listar Sedes (Incluyendo Inactivas para ver la que borramos)
+GET {{host}}/api/v1/sedes?incluirInactivos=true
+Authorization: Bearer {{auth_token}}
+
+### Restaurar Sede
+PATCH {{host}}/api/v1/sedes/{{temp_sede_id}}/restore
+Authorization: Bearer {{auth_token}}
+
+### Intentar Crear Sede con Tipo Inválido (Error esperado)
+POST {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "nombre": "Bar Prohibido",
+  "tipo": "BAR",
+  "direccion": "Calle Prohibida 999",
+  "telefono": "01-9999999"
+}

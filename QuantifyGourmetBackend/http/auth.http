@@ -1,0 +1,23 @@
+### Autenticación - Login
+# @name login
+POST {{host}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "dni": "48988866",
+  "password": "{{password}}"
+}
+
+> {%
+    client.global.set("auth_token", response.body.token);
+    client.global.set("sede_id", response.body.sedeId);
+    client.log("Token y Sede guardados en variables globales");
+%}
+
+### Perfil Usuario
+GET {{host}}/api/v1/usuarios/me
+Authorization: Bearer {{auth_token}}
+
+### Listar Sedes
+GET {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}

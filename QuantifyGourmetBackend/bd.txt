@@ -1,0 +1,129 @@
+A. Gestión de Infraestructura y Usuarios
+1. sedes Representa las unidades físicas (Pollería, Restaurante).
+
+id (PK)
+
+nombre: VARCHAR(50)
+
+configuracion_impresora: JSONB (Para guardar IPs de impresoras de cocina por sede).
+
+2. usuarios
+
+id (PK)
+dni: VARCHAR(8)
+username: VARCHAR(50)
+
+password_hash: VARCHAR(255)
+
+rol: ENUM ('ADMIN_SISTEMA', 'ADMIN_SEDE', 'CAJA', 'MOZO', 'COCINERO')
+
+sede_id: FK (Sede a la que pertenece el usuario).
+
+3. mesas
+
+id (PK)
+
+numero: VARCHAR(10) (e.g., "M1", "P-04")
+
+sede_id: FK (A qué sede pertenece físicamente la mesa).
+
+estado: ENUM ('LIBRE', 'OCUPADA', 'SUCIA', 'RESERVADA') — Vital para el requerimiento 4.2.
+
+B. Gestión de Catálogo (El Núcleo Interconectado)
+4. productos Aquí resolvemos la lógica de "platos compartidos".
+
+id (PK)
+
+nombre: VARCHAR(100)
+
+descripcion: TEXT
+
+precio_base: DECIMAL(10, 2)
+
+sede_cocina_id: FK -> sedes. (DATO CLAVE): Este campo le dice al sistema: "Aunque se pida en la mesa del Restaurante, este plato se cocina en la Pollería y debe imprimirse allá".
+
+categoria: VARCHAR(50) (Entradas, Fondos, Bebidas).
+
+5. menus (Día/Semana) Para el requerimiento de "Drag & Drop".
+
+id (PK)
+
+fecha_aplica: DATE
+
+tipo: ENUM ('DIA', 'SEMANA')
+
+activo: BOOLEAN
+
+6. menu_productos (Tabla Pivote) Relaciona qué productos están activos en un menú específico.
+
+menu_id: FK
+
+producto_id: FK
+
+precio_oferta: DECIMAL (Opcional, si el menú del día tiene precio distinto al de carta).
+
+C. Operación Core (Pedidos y Cocina)
+7. pedidos La cabecera de la orden.
+
+id (PK)
+
+codigo_seguimiento: STRING (UUID o corto para Delivery).
+
+tipo_pedido: ENUM ('MESA', 'LLEVAR', 'DELIVERY')
+
+estado: ENUM ('ABIERTO', 'EN_PROCESO', 'CERRADO', 'ANULADO')
+
+mesa_id: FK (Nullable, porque Delivery no tiene mesa).
+
+mozo_id: FK (Usuario que abrió el pedido).
+
+cliente_nombre: VARCHAR (Para Llevar/Delivery).
+
+created_at: TIMESTAMP.
+
+8. detalle_pedido (Los Items)
+
+id (PK)
+
+pedido_id: FK
+
+producto_id: FK
+
+cantidad: INT
+
+notas: TEXT ("Sin mayonesa", "Bien cocido").
+
+estado_cocina: ENUM ('PENDIENTE', 'MARCHANDO', 'LISTO', 'ENTREGADO').
+
+hora_envio_cocina: TIMESTAMP (Para métricas de demora).
+
+D. Facturación y Caja
+9. caja_sesiones Controla los turnos de cajeros.
+
+id (PK)
+
+usuario_id: FK (Quién abre la caja).
+
+monto_apertura: DECIMAL
+
+monto_cierre: DECIMAL
+
+fecha_apertura: TIMESTAMP
+
+fecha_cierre: TIMESTAMP
+
+estado: ENUM ('ABIERTA', 'CERRADA', 'ARQUEADA')
+
+10. transacciones (Pagos)
+
+id (PK)
+
+pedido_id: FK
+
+caja_sesion_id: FK (A qué caja entra el dinero).
+
+monto: DECIMAL
+
+metodo_pago: ENUM ('EFECTIVO', 'TARJETA', 'YAPE', 'PLIN')
+
+fecha: TIMESTAMP

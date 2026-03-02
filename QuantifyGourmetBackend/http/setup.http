@@ -1,0 +1,56 @@
+### QuantifyGourmet - Setup Inicial
+### Este archivo contiene los requests para la configuración inicial del sistema
+### Usa variables del entorno (http-client.env.json): {{host}}
+
+@contentType = application/json
+
+### ═══════════════════════════════════════════════════════════════════
+### PASO 1: Verificar estado del sistema
+### ═══════════════════════════════════════════════════════════════════
+
+### Verificar si el sistema está inicializado
+GET {{host}}/api/v1/setup/status
+
+### ═══════════════════════════════════════════════════════════════════
+### PASO 2: Crear primer usuario admin (SOLO SI NO HAY USUARIOS)
+### ═══════════════════════════════════════════════════════════════════
+
+### Crear admin
+# @name createAdmin
+POST {{host}}/api/v1/setup/admin
+Content-Type: {{contentType}}
+
+{
+  "dni": "12345678",
+  "password": "{{password}}",
+  "nombres": "Admin",
+  "apellidos": "General"
+}
+
+### ═══════════════════════════════════════════════════════════════════
+### PASO 3: Login con el admin creado
+### ═══════════════════════════════════════════════════════════════════
+
+### Login (con DNI)
+### Este request guarda automáticamente los tokens en variables de entorno
+# @name login
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "12345678",
+  "password": "{{password}}"
+}
+
+> {%
+  client.global.set("auth_token", response.body.token);
+  client.global.set("refresh_token", response.body.refreshToken);
+  client.global.set("sede_id", response.body.sedeId);
+  client.log("Tokens y sede guardados");
+%}
+
+### ═══════════════════════════════════════════════════════════════════
+### PASO 4: Verificar que el sistema ahora está inicializado
+### ═══════════════════════════════════════════════════════════════════
+
+GET {{host}}/api/v1/setup/status

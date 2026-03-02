@@ -1,0 +1,527 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - PLANTILLAS DE MENÚ
+### 
+### INSTRUCCIONES:
+### 1. Ejecutar después de 01-setup-inicial.http y 02-productos.http
+### 2. Crea plantillas reutilizables para cada sede
+### 3. Las plantillas servirán para crear menús diarios
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PLANTILLA 1: Menú Ejecutivo - RESTAURANTE
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Crear Plantilla Ejecutiva Restaurante
+# @name createPlantillaRestEjecutivo
+POST {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Menú Ejecutivo Restaurante",
+  "descripcion": "Menú estándar con platos criollos clásicos"
+}
+
+> {%
+    client.global.set("plantilla_rest_ejecutivo_id", response.body.id);
+    client.log("📋 Plantilla Ejecutiva Restaurante creada: " + response.body.id);
+%}
+
+### 1.2 Agregar items a plantilla (Entradas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "CEV001",
+  "seccion": "Entradas",
+  "ordenVisual": 1
+}
+
+### 1.3 Agregar items a plantilla (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_ajg001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 1
+}
+
+### 1.4 Agregar items a plantilla (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_lom001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 2
+}
+
+### 1.5 Agregar items a plantilla (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_sec001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 3
+}
+
+### 1.6 Agregar items a plantilla (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_tvc001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 4
+}
+
+### 1.7 Agregar items a plantilla (Pollo)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_pol001_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 1
+}
+
+### 1.8 Agregar items a plantilla (Pollo)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_ejecutivo_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_ph001_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 2
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PLANTILLA 2: Carta Completa - RESTAURANTE
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 Crear Plantilla Carta Restaurante
+# @name createPlantillaRestCarta
+POST {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Carta Completa Restaurante",
+  "descripcion": "Carta completa con todos los platos disponibles"
+}
+
+> {%
+    client.global.set("plantilla_rest_carta_id", response.body.id);
+    client.log("📋 Plantilla Carta Restaurante creada: " + response.body.id);
+%}
+
+### 2.2 Agregar items a Carta (Entradas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_cea001_id}}",
+  "seccion": "Entradas",
+  "ordenVisual": 1
+}
+
+### 2.3 Agregar items a Carta (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_lom001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 1
+}
+
+### 2.4 Agregar items a Carta (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_pac001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 2
+}
+
+### 2.5 Agregar items a Carta (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_chc001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 3
+}
+
+### 2.6 Agregar items a Carta (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_tfp001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 4
+}
+
+### 2.7 Agregar items a Carta (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_par001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 5
+}
+
+### 2.8 Agregar items a Carta (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_pol001_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 1
+}
+
+### 2.9 Agregar items a Carta (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_carta_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_pb001_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 2
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PLANTILLA 3: Menú de Mariscos - RESTAURANTE
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 3.1 Crear Plantilla Mariscos
+# @name createPlantillaRestMariscos
+POST {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Menú de Mariscos",
+  "descripcion": "Especialidad en pescados y mariscos"
+}
+
+> {%
+    client.global.set("plantilla_rest_mariscos_id", response.body.id);
+    client.log("📋 Plantilla Mariscos creada: " + response.body.id);
+%}
+
+### 3.2 Agregar items (Entradas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_mariscos_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_cea001_id}}",
+  "seccion": "Entradas",
+  "ordenVisual": 1
+}
+
+### 3.3 Agregar items (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_mariscos_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_tfp001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 1
+}
+
+### 3.4 Agregar items (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_mariscos_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_lep001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 2
+}
+
+### 3.5 Agregar items (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_rest_mariscos_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_rest_pfp001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 3
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PLANTILLA 4: Menú Clásico - POLLERÍA
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 4.1 Crear Plantilla Clásica Pollería
+# @name createPlantillaPolleriaClasica
+POST {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Menú Clásico Pollería",
+  "descripcion": "Menú estándar con pollos a la brasa y complementos"
+}
+
+> {%
+    client.global.set("plantilla_pol_clasica_id", response.body.id);
+    client.log("📋 Plantilla Clásica Pollería creada: " + response.body.id);
+%}
+
+### 4.2 Agregar items (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_p8_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 1
+}
+
+### 4.3 Agregar items (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_p4_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 2
+}
+
+### 4.4 Agregar items (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_p2_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 3
+}
+
+### 4.5 Agregar items (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_p1_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 4
+}
+
+### 4.6 Agregar items (Combos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_mos001_id}}",
+  "seccion": "Combos",
+  "ordenVisual": 1
+}
+
+### 4.7 Agregar items (Combos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_most001_id}}",
+  "seccion": "Combos",
+  "ordenVisual": 2
+}
+
+### 4.8 Agregar items (Chaufas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_chae001_id}}",
+  "seccion": "Chaufas",
+  "ordenVisual": 1
+}
+
+### 4.9 Agregar items (Chaufas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_chas001_id}}",
+  "seccion": "Chaufas",
+  "ordenVisual": 2
+}
+
+### 4.10 Agregar items (Bebidas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_lim001_id}}",
+  "seccion": "Bebidas",
+  "ordenVisual": 1
+}
+
+### 4.11 Agregar items (Bebidas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_clasica_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_chm001_id}}",
+  "seccion": "Bebidas",
+  "ordenVisual": 2
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PLANTILLA 5: Menú Parrillero - POLLERÍA
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 5.1 Crear Plantilla Parrillera
+# @name createPlantillaPolleriaParrilla
+POST {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Menú Parrillero",
+  "descripcion": "Especialidad en parrillas y carnes"
+}
+
+> {%
+    client.global.set("plantilla_pol_parrilla_id", response.body.id);
+    client.log("📋 Plantilla Parrillera creada: " + response.body.id);
+%}
+
+### 5.2 Agregar items (Parrillas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_parr001_id}}",
+  "seccion": "Parrillas",
+  "ordenVisual": 1
+}
+
+### 5.3 Agregar items (Parrillas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_parrj001_id}}",
+  "seccion": "Parrillas",
+  "ordenVisual": 2
+}
+
+### 5.4 Agregar items (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_lome001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 1
+}
+
+### 5.5 Agregar items (Segundos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_tas001_id}}",
+  "seccion": "Segundos",
+  "ordenVisual": 2
+}
+
+### 5.6 Agregar items (Pollos)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_p4_id}}",
+  "seccion": "Pollos",
+  "ordenVisual": 1
+}
+
+### 5.7 Agregar items (Bebidas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_cc001_id}}",
+  "seccion": "Bebidas",
+  "ordenVisual": 1
+}
+
+### 5.8 Agregar items (Bebidas)
+POST {{host}}/api/v1/menu-plantillas/{{plantilla_pol_parrilla_id}}/items
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "productoId": "{{prod_pol_ps001_id}}",
+  "seccion": "Bebidas",
+  "ordenVisual": 2
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### VERIFICACIÓN: Listar todas las plantillas
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Listar todas las plantillas de menú
+GET {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DE VARIABLES CREADAS
+### ═══════════════════════════════════════════════════════════════════════════════
+### 
+### Plantilla Restaurante Ejecutivo: {{plantilla_rest_ejecutivo_id}}
+### Plantilla Restaurante Carta: {{plantilla_rest_carta_id}}
+### Plantilla Restaurante Mariscos: {{plantilla_rest_mariscos_id}}
+### Plantilla Pollería Clásica: {{plantilla_pol_clasica_id}}
+### Plantilla Pollería Parrilla: {{plantilla_pol_parrilla_id}}
+###
+### SIGUIENTE PASO: Ejecutar 04-dia-1.http para crear el primer día de operación
+###

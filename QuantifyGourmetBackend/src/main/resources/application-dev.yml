@@ -1,0 +1,34 @@
+# ═══════════════════════════════════════════════════════
+# PERFIL: DESARROLLO LOCAL - Hibernate maneja el DDL
+# ═══════════════════════════════════════════════════════
+
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quantifygourmet
+    username: postgres        # <-- Tu usuario de PostgreSQL
+    password: 123456        # <-- Tu contraseña de PostgreSQL
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update # ← Hibernate crea/modifica tablas automáticamente
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: false  # ← Desactivado en desarrollo, lo activamos en producción
+
+logging:
+  level:
+    com.example.quantifygourmet: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.web: DEBUG

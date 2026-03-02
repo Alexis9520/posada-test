@@ -1,0 +1,393 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - DÍA 4 DE OPERACIÓN
+### Fecha: 2026-01-30 (Jueves)
+### 
+### Día especial: Mayor variedad de pedidos
+### 5 pedidos: 2 Pollería, 3 Restaurante
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+@fecha_dia4 = 2026-02-02
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 1: ABRIR CAJAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Abrir Caja - Pollería
+# @name abrirCajaPolleriaD4
+POST {{host}}/api/v1/caja/sede/{{sede_polleria_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoApertura": 300.00,
+  "notas": "Apertura turno mañana - Jueves {{fecha_dia4}} (Día especial)"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("caja_polleria_d4_id", response.body.id);
+        client.log("💰 Caja Pollería Día 4 abierta: " + response.body.id);
+    } else {
+        client.log("❌ Error abriendo caja Pollería: " + response.status);
+        client.log("Respuesta: " + JSON.stringify(response.body));
+    }
+%}
+
+### 1.2 Abrir Caja - Restaurante
+# @name abrirCajaRestauranteD4
+POST {{host}}/api/v1/caja/sede/{{sede_restaurante_id}}/abrir
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoApertura": 500.00,
+  "notas": "Apertura turno mañana - Jueves {{fecha_dia4}} (Fin de semana cercano)"
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("caja_restaurante_d4_id", response.body.id);
+        client.log("💰 Caja Restaurante Día 4 abierta: " + response.body.id);
+    } else {
+        client.log("❌ Error abriendo caja Restaurante: " + response.status);
+        client.log("Respuesta: " + JSON.stringify(response.body));
+    }
+%}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 2: CREAR Y PUBLICAR MENÚS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 Menú Pollería - Parrillero
+# @name crearMenuPolleriaD4
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "sedeId": "{{sede_polleria_id}}",
+  "plantillaId": "{{plantilla_pol_parrilla_id}}",
+  "fechaInicio": "{{fecha_dia4}}",
+  "publicarInmediatamente": false
+}
+
+> {% client.global.set("menu_polleria_d4_id", response.body.id); %}
+
+###
+POST {{host}}/api/v1/menus/{{menu_polleria_d4_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### 2.2 Menú Restaurante - Ejecutivo
+# @name crearMenuRestauranteD4
+POST {{host}}/api/v1/menus/desde-plantilla
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "sedeId": "{{sede_restaurante_id}}",
+  "plantillaId": "{{plantilla_rest_ejecutivo_id}}",
+  "fechaInicio": "{{fecha_dia4}}",
+  "publicarInmediatamente": false
+}
+
+> {% client.global.set("menu_restaurante_d4_id", response.body.id); %}
+
+###
+POST {{host}}/api/v1/menus/{{menu_restaurante_d4_id}}/publicar
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 3: PEDIDOS - POLLERÍA (2 pedidos grandes)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Pedido 1: Familia grande (Mesa P-08 VIP, Mozo Juan)
+# @name pedidoPolD4_1
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_08_id}}",
+  "mozoId": "{{mozo_polleria_1_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_p1_id}}", "tipo": "MESA", "cantidad": 3},
+    {"productoId": "{{prod_pol_p4_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_pol_most001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_pol_chm001_id}}", "tipo": "MESA", "cantidad": 5},
+    {"productoId": "{{prod_pol_lim001_id}}", "tipo": "MESA", "cantidad": 3}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_d4_1_id", response.body.id);
+        client.log("📝 Pedido Pollería D4-1 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Pollería D4-1: " + response.status);
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_pol_d4_1_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_polleria_d4_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_d4_1_id}}",
+  "monto": 242.00,
+  "metodoPago": "TARJETA"
+}
+
+### Pedido 2: Ejecutivos (Mesa P-03, Mozo Pedro)
+# @name pedidoPolD4_2
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_pol_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_polleria_id}}",
+  "mesaId": "{{mesa_pol_03_id}}",
+  "mozoId": "{{mozo_polleria_2_id}}",
+  "items": [
+    {"productoId": "{{prod_pol_lome001_id}}", "tipo": "MESA", "cantidad": 4},
+    {"productoId": "{{prod_pol_chae001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_pol_mar001_id}}", "tipo": "MESA", "cantidad": 4}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_pol_d4_2_id", response.body.id);
+        client.log("📝 Pedido Pollería D4-2 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Pollería D4-2: " + response.status);
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_pol_d4_2_id}}/enviar-cocina
+Authorization: Bearer {{mozo_pol_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_polleria_d4_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_pol_d4_2_id}}",
+  "monto": 118.00,
+  "metodoPago": "EFECTIVO",
+  "montoRecibido": 120.00
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 4: PEDIDOS - RESTAURANTE (3 pedidos variados)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Pedido 1: Clásicos peruanos (Mesa R-05, Mozo Ana)
+# @name pedidoRestD4_1
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_05_id}}",
+  "mozoId": "{{mozo_restaurante_1_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_ajg001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_rest_sec001_id}}", "tipo": "MESA", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_d4_1_id", response.body.id);
+        client.log("📝 Pedido Restaurante D4-1 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Restaurante D4-1: " + response.status);
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_d4_1_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_d4_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_d4_1_id}}",
+  "monto": 108.00,
+  "metodoPago": "YAPE",
+  "referencia": "YAPE567890"
+}
+
+### Pedido 2: Tallarines (Mesa R-03, Mozo Luis)
+# @name pedidoRestD4_2
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_03_id}}",
+  "mozoId": "{{mozo_restaurante_2_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_tvp001_id}}", "tipo": "MESA", "cantidad": 3},
+    {"productoId": "{{prod_rest_tvc001_id}}", "tipo": "MESA", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_d4_2_id", response.body.id);
+        client.log("📝 Pedido Restaurante D4-2 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Restaurante D4-2: " + response.status);
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_d4_2_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_d4_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_d4_2_id}}",
+  "monto": 148.00,
+  "metodoPago": "TARJETA"
+}
+
+### Pedido 3: Ejecutivos (Mesa R-01, Mozo Ana)
+# @name pedidoRestD4_3
+POST {{host}}/api/v1/pedidos
+Authorization: Bearer {{mozo_rest_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "MESA",
+  "sedeOrigenId": "{{sede_restaurante_id}}",
+  "mesaId": "{{mesa_rest_01_id}}",
+  "mozoId": "{{mozo_restaurante_1_id}}",
+  "items": [
+    {"productoId": "{{prod_rest_lom001_id}}", "tipo": "MESA", "cantidad": 2},
+    {"productoId": "{{prod_rest_pol001_id}}", "tipo": "MESA", "cantidad": 2}
+  ]
+}
+
+> {%
+    if (response.status === 201 || response.status === 200) {
+        client.global.set("pedido_rest_d4_3_id", response.body.id);
+        client.log("📝 Pedido Restaurante D4-3 creado: " + response.body.codigo);
+    } else {
+        client.log("❌ Error creando pedido Restaurante D4-3: " + response.status);
+    }
+%}
+###
+POST {{host}}/api/v1/pedidos/{{pedido_rest_d4_3_id}}/enviar-cocina
+Authorization: Bearer {{mozo_rest_token}}
+###
+POST {{host}}/api/v1/caja/{{caja_restaurante_d4_id}}/pago
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "pedidoId": "{{pedido_rest_d4_3_id}}",
+  "monto": 128.00,
+  "metodoPago": "PLIN",
+  "referencia": "PLIN678901"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 5: MOVIMIENTOS ESPECIALES
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Movimiento especial - Compra de insumos Pollería
+POST {{host}}/api/v1/caja/{{caja_polleria_d4_id}}/movimiento
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "SALIDA",
+  "monto": 50.00,
+  "concepto": "Compra de carbon y leña",
+  "metodoPago": "EFECTIVO"
+}
+
+### Movimiento especial - Restaurante
+POST {{host}}/api/v1/caja/{{caja_restaurante_d4_id}}/movimiento
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "tipo": "SALIDA",
+  "monto": 80.00,
+  "concepto": "Compra de pescado fresco",
+  "metodoPago": "EFECTIVO"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### PASO 6: CERRAR CAJAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### Cerrar Caja - Pollería
+POST {{host}}/api/v1/caja/{{caja_polleria_d4_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoCierre": 510.00,
+  "arqueoEfectivo": {
+    "billetes_100": 4,
+    "billetes_50": 2,
+    "billetes_20": 0,
+    "billetes_10": 1
+  },
+  "notas": "Día 4 - Excelente día, buenas ventas familiares"
+}
+
+### Cerrar Caja - Restaurante
+POST {{host}}/api/v1/caja/{{caja_restaurante_d4_id}}/cerrar
+Authorization: Bearer {{auth_token}}
+Content-Type: {{contentType}}
+
+{
+  "montoCierre": 704.00,
+  "arqueoEfectivo": {
+    "billetes_100": 6,
+    "billetes_50": 2,
+    "billetes_20": 0,
+    "billetes_10": 0
+  },
+  "notas": "Día 4 - Gran cierre de semana"
+}
+
+### Finalizar Menús
+POST {{host}}/api/v1/menus/{{menu_polleria_d4_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+POST {{host}}/api/v1/menus/{{menu_restaurante_d4_id}}/finalizar
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DÍA 4
+### ═══════════════════════════════════════════════════════════════════════════════
+### ✅ Pollería: 2 pedidos - Total: S/ 360.00
+### ✅ Restaurante: 3 pedidos - Total: S/ 384.00
+###
+### 🎉 FIN DE LOS 4 DÍAS DE TEST DATA
+###
+### TOTALES ACUMULADOS (4 días):
+### - Pollería: 10 pedidos - Aprox S/ 992.00
+### - Restaurante: 10 pedidos - Aprox S/ 1,390.00
+###
+### SIGUIENTE: Ejecutar 08-resumen-reportes.http para verificar todo

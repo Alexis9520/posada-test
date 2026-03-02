@@ -1,0 +1,212 @@
+### ═══════════════════════════════════════════════════════════════════════════════
+### TEST DATA - REPORTES Y VALIDACIÓN FINAL
+### 
+### Este archivo permite verificar que toda la data se creó correctamente
+### y obtener reportes de ventas de los 4 días de operación
+### ═══════════════════════════════════════════════════════════════════════════════
+
+@contentType = application/json
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### SECCIÓN 1: VERIFICACIÓN DE ENTIDADES CREADAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 1.1 Listar Sedes
+GET {{host}}/api/v1/sedes
+Authorization: Bearer {{auth_token}}
+
+### 1.2 Listar Usuarios
+GET {{host}}/api/v1/usuarios
+Authorization: Bearer {{auth_token}}
+
+### 1.3 Listar Productos (Pollería)
+GET {{host}}/api/v1/productos?sedeCocinaId={{sede_polleria_id}}&page=0&size=50
+Authorization: Bearer {{auth_token}}
+
+### 1.4 Listar Productos (Restaurante)
+GET {{host}}/api/v1/productos?sedeCocinaId={{sede_restaurante_id}}&page=0&size=50
+Authorization: Bearer {{auth_token}}
+
+### 1.5 Listar Mesas por Sede
+GET {{host}}/api/v1/mesas/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+
+### 1.6 Listar Mesas por Sede
+GET {{host}}/api/v1/mesas/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+
+### 1.7 Listar Plantillas de Menú
+GET {{host}}/api/v1/menu-plantillas
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### SECCIÓN 2: HISTORIAL DE MENÚS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 2.1 Historial de Menús - Pollería
+GET {{host}}/api/v1/menus/sede/{{sede_polleria_id}}/historial?desde=2026-02-01&hasta=2026-02-04
+Authorization: Bearer {{auth_token}}
+
+### 2.2 Historial de Menús - Restaurante
+GET {{host}}/api/v1/menus/sede/{{sede_restaurante_id}}/historial?desde=2026-01-27&hasta=2026-01-30
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### SECCIÓN 3: ESTADO DE CAJAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 3.1 Listar Cajas de Pollería
+GET {{host}}/api/v1/caja/sede/{{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+
+### 3.2 Listar Cajas de Restaurante
+GET {{host}}/api/v1/caja/sede/{{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### SECCIÓN 4: PEDIDOS Y VENTAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 4.1 Pedidos Activos (si hay alguno pendiente)
+GET {{host}}/api/v1/pedidos/sede/{{sede_polleria_id}}/activos
+Authorization: Bearer {{auth_token}}
+
+### 4.2 Pedidos Activos Restaurante
+GET {{host}}/api/v1/pedidos/sede/{{sede_restaurante_id}}/activos
+Authorization: Bearer {{auth_token}}
+
+### 4.3 Items Pendientes de Cocina - Pollería
+GET {{host}}/api/v1/pedidos/cocina/{{sede_polleria_id}}/pendientes
+Authorization: Bearer {{auth_token}}
+
+### 4.4 Items Pendientes de Cocina - Restaurante
+GET {{host}}/api/v1/pedidos/cocina/{{sede_restaurante_id}}/pendientes
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### SECCIÓN 5: REPORTES DE VENTAS
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 5.1 Reporte de Ventas - Pollería (4 días)
+GET {{host}}/api/v1/reportes/ventas?fechaInicio=2026-01-27&fechaFin=2026-01-30&sedeId={{sede_polleria_id}}
+Authorization: Bearer {{auth_token}}
+
+### 5.2 Reporte de Ventas - Restaurante (4 días)
+GET {{host}}/api/v1/reportes/ventas?fechaInicio=2026-01-27&fechaFin=2026-01-30&sedeId={{sede_restaurante_id}}
+Authorization: Bearer {{auth_token}}
+
+### 5.3 Reporte de Ventas - Global (ambas sedes)
+GET {{host}}/api/v1/reportes/ventas?fechaInicio=2026-01-27&fechaFin=2026-01-30
+Authorization: Bearer {{auth_token}}
+
+### 5.4 Top Productos Más Vendidos (Global)
+GET {{host}}/api/v1/reportes/top-productos?fechaInicio=2026-01-27&fechaFin=2026-01-30&limit=10
+Authorization: Bearer {{auth_token}}
+
+### 5.5 Top Productos - Pollería
+GET {{host}}/api/v1/reportes/top-productos?fechaInicio=2026-01-27&fechaFin=2026-01-30&sedeId={{sede_polleria_id}}&limit=5
+Authorization: Bearer {{auth_token}}
+
+### 5.6 Top Productos - Restaurante
+GET {{host}}/api/v1/reportes/top-productos?fechaInicio=2026-01-27&fechaFin=2026-01-30&sedeId={{sede_restaurante_id}}&limit=5
+Authorization: Bearer {{auth_token}}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### SECCIÓN 6: LOGIN DE USUARIOS DE PRUEBA (Validar credenciales)
+### ═══════════════════════════════════════════════════════════════════════════════
+
+### 6.1 Login Mozo Pollería 1 (Juan)
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "11111111",
+  "password": "mozo123"
+}
+
+### 6.2 Login Mozo Restaurante 1 (Ana)
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "55555555",
+  "password": "mozo123"
+}
+
+### 6.3 Login Cajero Pollería (María)
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "33333333",
+  "password": "caja123"
+}
+
+### 6.4 Login Cajero Restaurante (Carmen)
+POST {{host}}/api/v1/auth/login
+Content-Type: {{contentType}}
+
+{
+  "dni": "77777777",
+  "password": "caja123"
+}
+
+### ═══════════════════════════════════════════════════════════════════════════════
+### RESUMEN DE DATA CREADA
+### ═══════════════════════════════════════════════════════════════════════════════
+###
+### 📊 RESUMEN DEL SISTEMA:
+###
+### 🏢 SEDES (2):
+###    - Pollería Principal
+###    - Restaurante Sala
+###
+### 👤 USUARIOS (9):
+###    - 1 Admin
+###    - 4 Mozos (2 por sede)
+###    - 2 Cajeros (1 por sede)
+###    - 2 Cocineros (1 por sede)
+###
+### 🪑 MESAS (16):
+###    - 8 mesas en Pollería
+###    - 8 mesas en Restaurante
+###
+### 🍽️ PRODUCTOS (90+):
+###    - ~55 platos del Restaurante
+###    - ~35 productos de Pollería (pollos, chaufas, bebidas)
+###
+### 📋 PLANTILLAS DE MENÚ (5):
+###    - Menú Ejecutivo Restaurante
+###    - Carta Completa Restaurante
+###    - Menú de Mariscos
+###    - Menú Clásico Pollería
+###    - Menú Parrillero Pollería
+###
+### 📅 MENÚS DIARIOS (8):
+###    - 2 menús por día x 4 días
+###
+### 💰 CAJAS (8):
+###    - 2 cajas por día x 4 días (todas cerradas)
+###
+### 📝 PEDIDOS (20):
+###    - 5 pedidos por día x 4 días
+###    - 10 pedidos en Pollería
+###    - 10 pedidos en Restaurante
+###
+### 💵 TOTALES ESTIMADOS:
+###    - Pollería: ~S/ 992.00
+###    - Restaurante: ~S/ 1,390.00
+###    - TOTAL: ~S/ 2,382.00
+###
+### ═══════════════════════════════════════════════════════════════════════════════
+### 🎉 DATA DE PRUEBA COMPLETA
+###
+### Tu sistema ahora tiene data realista para probar:
+### ✓ Flujo completo de pedidos
+### ✓ Caja y pagos con múltiples métodos
+### ✓ Reportes de ventas
+### ✓ Historial de menús
+### ✓ Gestión de mesas con coordenadas
+###
+### ¡Listo para integrar con el Frontend!
+### ═══════════════════════════════════════════════════════════════════════════════
